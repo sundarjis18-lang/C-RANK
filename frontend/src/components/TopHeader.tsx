@@ -1,25 +1,18 @@
 import React from 'react';
 import {
   Search,
-  Bell,
-  Volume2,
-  VolumeX,
   Flame,
-  Zap,
-  Sparkles,
-  Shield,
   Clock
 } from 'lucide-react';
 import { User } from '../types';
 import { PLAYER_AVATARS } from '../utils/mockData';
-import { sounds } from '../utils/soundEffects';
 import { formatCompetitionTimer } from '../utils/timer';
 
 interface TopHeaderProps {
   user: User;
   onOpenProfile: () => void;
-  soundMuted: boolean;
-  setSoundMuted: (muted: boolean) => void;
+  soundMuted?: boolean;
+  setSoundMuted?: (muted: boolean) => void;
   competitionTimer?: number;
   globalUnlocked?: boolean;
 }
@@ -27,20 +20,12 @@ interface TopHeaderProps {
 export const TopHeader: React.FC<TopHeaderProps> = ({
   user,
   onOpenProfile,
-  soundMuted,
-  setSoundMuted,
   competitionTimer = 0,
   globalUnlocked = true
 }) => {
   const avatarInfo = (user && user.avatar && PLAYER_AVATARS[user.avatar]) || PLAYER_AVATARS.classic;
   const isFinished = Array.isArray(user?.completed_challenges) && user.completed_challenges.length >= 10;
   const displayTimer = isFinished ? (user.time_spent_seconds || competitionTimer) : competitionTimer;
-
-  const handleSoundToggle = () => {
-    const isMuted = sounds.toggleMute();
-    setSoundMuted(isMuted);
-    if (!isMuted) sounds.playClick();
-  };
 
   return (
     <header className="h-16 px-6 bg-[#080B18]/80 border-b border-[#087CFF]/15 backdrop-blur-xl flex items-center justify-between sticky top-0 z-30">
@@ -91,15 +76,6 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             {user.points} <span className="text-[10px] text-amber-400 font-mono">PTS</span>
           </span>
         </div>
-
-        {/* Audio Mute/Unmute */}
-        <button
-          onClick={handleSoundToggle}
-          title={soundMuted ? "Unmute Audio FX" : "Mute Audio FX"}
-          className="p-2.5 rounded-2xl bg-[#10182B] border border-slate-800 hover:border-[#087CFF] text-slate-400 hover:text-white transition-all"
-        >
-          {soundMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-[#00F0FF]" />}
-        </button>
 
         {/* Profile Avatar & Badge */}
         <div

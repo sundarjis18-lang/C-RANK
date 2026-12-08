@@ -961,7 +961,7 @@ def get_profile(user_id: int):
         {
             "id": "first_web_slinger",
             "name": "First C Patch",
-            "desc": "Repaired Challenge 01 (Number Detective)",
+            "desc": "Repaired Challenge 01 (Code Rookie)",
             "unlocked": 1 in completed,
             "icon": "zap"
         },
@@ -989,7 +989,7 @@ def get_profile(user_id: int):
         {
             "id": "master_debugger",
             "name": "Array Specialist",
-            "desc": "Conquered Challenge 09 (Array Minimum Hunt)",
+            "desc": "Conquered Challenge 09 (C-RANK Champion)",
             "unlocked": 9 in completed,
             "icon": "cpu"
         },

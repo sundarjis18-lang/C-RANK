@@ -795,7 +795,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <div className="relative w-48 h-56 mx-auto my-3 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#F52245] via-[#8B35FF] to-[#00F0FF] blur-xl opacity-60 animate-pulse"></div>
               <img
-                src={QUEST_BADGES[challenge.id]?.image || `/badges/badge_${String(challenge.id).padStart(2, '0')}.png`}
+                src={QUEST_BADGES[challenge.id]?.image || `/badges/badge_${String(challenge.id).padStart(2, '0')}.png?v=crank3`}
                 alt={challenge.title}
                 className="w-full h-full object-contain filter drop-shadow-[0_0_20px_rgba(0,240,255,0.6)] relative z-10 animate-in zoom-in-75 duration-300 rounded-2xl"
               />

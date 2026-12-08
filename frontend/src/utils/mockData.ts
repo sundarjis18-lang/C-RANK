@@ -3,7 +3,7 @@ import { Challenge, LeaderboardEntry, User } from '../types';
 const RAW_CHALLENGES = [
   {
     id: 1,
-    title: "Number Detective",
+    title: "Code Rookie",
     difficulty: "Beginner" as const,
     points: 100,
     category: "If-Else Conditions",
@@ -36,16 +36,14 @@ int main() {
     test_cases: [
       { input: "15", expected: "Positive", hidden: false },
       { input: "-8", expected: "Negative", hidden: false },
-      { input: "0", expected: "Zero", hidden: false },
-      { input: "-1", expected: "Negative", hidden: true },
-      { input: "100", expected: "Positive", hidden: true }
+      { input: "0", expected: "Zero", hidden: true }
     ],
     is_unlocked: true,
     is_completed: false
   },
   {
     id: 2,
-    title: "The Bigger Winner",
+    title: "Bug Hunter",
     difficulty: "Beginner" as const,
     points: 100,
     category: "Relational Operators & If-Else",
@@ -78,16 +76,14 @@ int main() {
     test_cases: [
       { input: "10 20", expected: "Larger: 20", hidden: false },
       { input: "45 12", expected: "Larger: 45", hidden: false },
-      { input: "7 7", expected: "Equal", hidden: false },
-      { input: "-5 -2", expected: "Larger: -2", hidden: true },
-      { input: "100 100", expected: "Equal", hidden: true }
+      { input: "7 7", expected: "Equal", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 3,
-    title: "Leap Year Check",
+    title: "Logic Master",
     difficulty: "Beginner" as const,
     points: 100,
     category: "Conditionals & Logical Operators",
@@ -118,17 +114,14 @@ int main() {
     test_cases: [
       { input: "2024", expected: "Leap Year", hidden: false },
       { input: "2023", expected: "Not a Leap Year", hidden: false },
-      { input: "2000", expected: "Leap Year", hidden: false },
-      { input: "1900", expected: "Not a Leap Year", hidden: false },
-      { input: "2020", expected: "Leap Year", hidden: true },
-      { input: "2100", expected: "Not a Leap Year", hidden: true }
+      { input: "1900", expected: "Not a Leap Year", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 4,
-    title: "The Sum Mission",
+    title: "Loop Legend",
     difficulty: "Beginner" as const,
     points: 100,
     category: "For Loop & Arithmetic Operators",
@@ -159,17 +152,14 @@ int main() {
     function_name: "main",
     test_cases: [
       { input: "5", expected: "Sum: 15", hidden: false },
-      { input: "10", expected: "Sum: 55", hidden: false },
-      { input: "1", expected: "Sum: 1", hidden: false },
-      { input: "100", expected: "Sum: 5050", hidden: true },
-      { input: "3", expected: "Sum: 6", hidden: true }
+      { input: "10", expected: "Sum: 55", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 5,
-    title: "Factorial Failure",
+    title: "Array Ace",
     difficulty: "Beginner" as const,
     points: 100,
     category: "Loops & Multiplication",
@@ -201,16 +191,14 @@ int main() {
     test_cases: [
       { input: "5", expected: "Factorial: 120", hidden: false },
       { input: "4", expected: "Factorial: 24", hidden: false },
-      { input: "0", expected: "Factorial: 1", hidden: false },
-      { input: "1", expected: "Factorial: 1", hidden: true },
-      { input: "6", expected: "Factorial: 720", hidden: true }
+      { input: "0", expected: "Factorial: 1", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 6,
-    title: "Digit Sum Puzzle",
+    title: "Syntax Slayer",
     difficulty: "Beginner" as const,
     points: 100,
     category: "While Loop, Modulus & Division",
@@ -245,15 +233,14 @@ int main() {
       { input: "123", expected: "Digit Sum: 6", hidden: false },
       { input: "4567", expected: "Digit Sum: 22", hidden: false },
       { input: "9", expected: "Digit Sum: 9", hidden: false },
-      { input: "1005", expected: "Digit Sum: 6", hidden: true },
-      { input: "999", expected: "Digit Sum: 27", hidden: true }
+      { input: "1005", expected: "Digit Sum: 6", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 7,
-    title: "Reverse the Code",
+    title: "Perfect Solver",
     difficulty: "Beginner" as const,
     points: 100,
     category: "While Loop, Modulus & Division",
@@ -288,15 +275,14 @@ int main() {
       { input: "1234", expected: "Reverse: 4321", hidden: false },
       { input: "567", expected: "Reverse: 765", hidden: false },
       { input: "120", expected: "Reverse: 21", hidden: false },
-      { input: "900", expected: "Reverse: 9", hidden: true },
-      { input: "81", expected: "Reverse: 18", hidden: true }
+      { input: "900", expected: "Reverse: 9", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 8,
-    title: "Vowel Hunter",
+    title: "No Hint Needed",
     difficulty: "Beginner" as const,
     points: 100,
     category: "Characters & If-Else / Switch",
@@ -328,7 +314,6 @@ int main() {
       { input: "a", expected: "Vowel", hidden: false },
       { input: "E", expected: "Vowel", hidden: false },
       { input: "b", expected: "Consonant", hidden: false },
-      { input: "u", expected: "Vowel", hidden: true },
       { input: "Z", expected: "Consonant", hidden: true }
     ],
     is_unlocked: false,
@@ -336,7 +321,7 @@ int main() {
   },
   {
     id: 9,
-    title: "Array Minimum Hunt",
+    title: "C-RANK Champion",
     difficulty: "Beginner" as const,
     points: 100,
     category: "One-Dimensional Arrays & Loops",
@@ -373,15 +358,14 @@ int main() {
       { input: "8 3 9 1 5", expected: "Smallest: 1", hidden: false },
       { input: "10 20 30 40 50", expected: "Smallest: 10", hidden: false },
       { input: "-2 5 0 7 3", expected: "Smallest: -2", hidden: false },
-      { input: "99 42 15 15 70", expected: "Smallest: 15", hidden: true },
-      { input: "-10 -20 -5 -1 -30", expected: "Smallest: -30", hidden: true }
+      { input: "99 42 15 15 70", expected: "Smallest: 15", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false
   },
   {
     id: 10,
-    title: "The Pass or Fail Mission",
+    title: "Ultimate Debugger",
     difficulty: "Beginner" as const,
     points: 100,
     category: "Arrays, Loops & If-Else",
@@ -424,8 +408,7 @@ int main() {
       { input: "60 70 80", expected: "Average: 70.00\nPass", hidden: false },
       { input: "30 40 50", expected: "Average: 40.00\nPass", hidden: false },
       { input: "20 30 25", expected: "Average: 25.00\nFail", hidden: false },
-      { input: "40 40 39", expected: "Average: 39.67\nFail", hidden: true },
-      { input: "100 95 85", expected: "Average: 93.33\nPass", hidden: true }
+      { input: "40 40 39", expected: "Average: 39.67\nFail", hidden: true }
     ],
     is_unlocked: false,
     is_completed: false

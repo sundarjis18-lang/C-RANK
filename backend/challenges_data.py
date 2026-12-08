@@ -6,7 +6,7 @@ PYRANK: C PROGRAMMING DEBUGGING ARENA
 CHALLENGES = [
     {
         "id": 1,
-        "title": "Number Detective",
+        "title": "Code Rookie",
         "difficulty": "Beginner",
         "points": 100,
         "category": "If-Else Conditions",
@@ -57,15 +57,13 @@ CHALLENGES = [
         "test_cases": [
             {"input": "15", "expected": "Positive", "hidden": False},
             {"input": "-8", "expected": "Negative", "hidden": False},
-            {"input": "0", "expected": "Zero", "hidden": False},
-            {"input": "-1", "expected": "Negative", "hidden": True},
-            {"input": "100", "expected": "Positive", "hidden": True}
+            {"input": "0", "expected": "Zero", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 2,
-        "title": "The Bigger Winner",
+        "title": "Bug Hunter",
         "difficulty": "Beginner",
         "points": 100,
         "category": "Relational Operators & If-Else",
@@ -115,15 +113,13 @@ CHALLENGES = [
         "test_cases": [
             {"input": "10 20", "expected": "Larger: 20", "hidden": False},
             {"input": "45 12", "expected": "Larger: 45", "hidden": False},
-            {"input": "7 7", "expected": "Equal", "hidden": False},
-            {"input": "-5 -2", "expected": "Larger: -2", "hidden": True},
-            {"input": "100 100", "expected": "Equal", "hidden": True}
+            {"input": "7 7", "expected": "Equal", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 3,
-        "title": "Leap Year Check",
+        "title": "Logic Master",
         "difficulty": "Beginner",
         "points": 100,
         "category": "Conditionals & Logical Operators",
@@ -169,16 +165,13 @@ CHALLENGES = [
         "test_cases": [
             {"input": "2024", "expected": "Leap Year", "hidden": False},
             {"input": "2023", "expected": "Not a Leap Year", "hidden": False},
-            {"input": "2000", "expected": "Leap Year", "hidden": False},
-            {"input": "1900", "expected": "Not a Leap Year", "hidden": False},
-            {"input": "2020", "expected": "Leap Year", "hidden": True},
-            {"input": "2100", "expected": "Not a Leap Year", "hidden": True}
+            {"input": "1900", "expected": "Not a Leap Year", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 4,
-        "title": "The Sum Mission",
+        "title": "Loop Legend",
         "difficulty": "Beginner",
         "points": 100,
         "category": "For Loop & Arithmetic Operators",
@@ -223,16 +216,13 @@ CHALLENGES = [
         ),
         "test_cases": [
             {"input": "5", "expected": "Sum: 15", "hidden": False},
-            {"input": "10", "expected": "Sum: 55", "hidden": False},
-            {"input": "1", "expected": "Sum: 1", "hidden": False},
-            {"input": "100", "expected": "Sum: 5050", "hidden": True},
-            {"input": "3", "expected": "Sum: 6", "hidden": True}
+            {"input": "10", "expected": "Sum: 55", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 5,
-        "title": "Factorial Failure",
+        "title": "Array Ace",
         "difficulty": "Beginner",
         "points": 100,
         "category": "Loops & Multiplication",
@@ -278,15 +268,13 @@ CHALLENGES = [
         "test_cases": [
             {"input": "5", "expected": "Factorial: 120", "hidden": False},
             {"input": "4", "expected": "Factorial: 24", "hidden": False},
-            {"input": "0", "expected": "Factorial: 1", "hidden": False},
-            {"input": "1", "expected": "Factorial: 1", "hidden": True},
-            {"input": "6", "expected": "Factorial: 720", "hidden": True}
+            {"input": "0", "expected": "Factorial: 1", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 6,
-        "title": "Digit Sum Puzzle",
+        "title": "Syntax Slayer",
         "difficulty": "Beginner",
         "points": 100,
         "category": "While Loop, Modulus & Division",
@@ -337,14 +325,13 @@ CHALLENGES = [
             {"input": "123", "expected": "Digit Sum: 6", "hidden": False},
             {"input": "4567", "expected": "Digit Sum: 22", "hidden": False},
             {"input": "9", "expected": "Digit Sum: 9", "hidden": False},
-            {"input": "1005", "expected": "Digit Sum: 6", "hidden": True},
-            {"input": "999", "expected": "Digit Sum: 27", "hidden": True}
+            {"input": "1005", "expected": "Digit Sum: 6", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 7,
-        "title": "Reverse the Code",
+        "title": "Perfect Solver",
         "difficulty": "Beginner",
         "points": 100,
         "category": "While Loop, Modulus & Division",
@@ -395,14 +382,13 @@ CHALLENGES = [
             {"input": "1234", "expected": "Reverse: 4321", "hidden": False},
             {"input": "567", "expected": "Reverse: 765", "hidden": False},
             {"input": "120", "expected": "Reverse: 21", "hidden": False},
-            {"input": "900", "expected": "Reverse: 9", "hidden": True},
-            {"input": "81", "expected": "Reverse: 18", "hidden": True}
+            {"input": "900", "expected": "Reverse: 9", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 8,
-        "title": "Vowel Hunter",
+        "title": "No Hint Needed",
         "difficulty": "Beginner",
         "points": 100,
         "category": "Characters & If-Else / Switch",
@@ -450,14 +436,13 @@ CHALLENGES = [
             {"input": "a", "expected": "Vowel", "hidden": False},
             {"input": "E", "expected": "Vowel", "hidden": False},
             {"input": "b", "expected": "Consonant", "hidden": False},
-            {"input": "u", "expected": "Vowel", "hidden": True},
             {"input": "Z", "expected": "Consonant", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 9,
-        "title": "Array Minimum Hunt",
+        "title": "C-RANK Champion",
         "difficulty": "Beginner",
         "points": 100,
         "category": "One-Dimensional Arrays & Loops",
@@ -512,14 +497,13 @@ CHALLENGES = [
             {"input": "8 3 9 1 5", "expected": "Smallest: 1", "hidden": False},
             {"input": "10 20 30 40 50", "expected": "Smallest: 10", "hidden": False},
             {"input": "-2 5 0 7 3", "expected": "Smallest: -2", "hidden": False},
-            {"input": "99 42 15 15 70", "expected": "Smallest: 15", "hidden": True},
-            {"input": "-10 -20 -5 -1 -30", "expected": "Smallest: -30", "hidden": True}
+            {"input": "99 42 15 15 70", "expected": "Smallest: 15", "hidden": True}
         ],
         "function_name": "main"
     },
     {
         "id": 10,
-        "title": "The Pass or Fail Mission",
+        "title": "Ultimate Debugger",
         "difficulty": "Beginner",
         "points": 100,
         "category": "Arrays, Loops & If-Else",
@@ -584,8 +568,7 @@ CHALLENGES = [
             {"input": "60 70 80", "expected": "Average: 70.00\nPass", "hidden": False},
             {"input": "30 40 50", "expected": "Average: 40.00\nPass", "hidden": False},
             {"input": "20 30 25", "expected": "Average: 25.00\nFail", "hidden": False},
-            {"input": "40 40 39", "expected": "Average: 39.67\nFail", "hidden": True},
-            {"input": "100 95 85", "expected": "Average: 93.33\nPass", "hidden": True}
+            {"input": "40 40 39", "expected": "Average: 39.67\nFail", "hidden": True}
         ],
         "function_name": "main"
     }

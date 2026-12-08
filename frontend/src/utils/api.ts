@@ -374,11 +374,11 @@ export const api = {
         time_spent_seconds: user.time_spent_seconds
       },
       achievements: [
-        { id: 'first_debugger', name: 'First C Patch', desc: 'Repaired Challenge 01 (Number Detective)', unlocked: completed.includes(1), icon: 'zap' },
+        { id: 'first_debugger', name: 'First C Patch', desc: 'Repaired Challenge 01 (Code Rookie)', unlocked: completed.includes(1), icon: 'zap' },
         { id: 'bug_hunter', name: 'Bug Hunter', desc: 'Conquered at least 3 C debugging missions', unlocked: completed.length >= 3, icon: 'shield' },
         { id: 'syntax_smasher', name: 'Control Flow Master', desc: 'Cleared Beginner Challenges 01 through 04', unlocked: [1, 2, 3, 4].every(i => completed.includes(i)), icon: 'code' },
         { id: 'code_defender', name: 'Loop & Logic Defender', desc: 'Completed Beginner Challenges 05 through 08', unlocked: [5, 6, 7, 8].every(i => completed.includes(i)), icon: 'award' },
-        { id: 'master_debugger', name: 'Array Specialist', desc: 'Conquered Challenge 09 (Array Minimum Hunt)', unlocked: completed.includes(9), icon: 'cpu' },
+        { id: 'master_debugger', name: 'Array Specialist', desc: 'Conquered Challenge 09 (C-RANK Champion)', unlocked: completed.includes(9), icon: 'cpu' },
         { id: 'pyrank_champion', name: 'C Arena Champion', desc: 'Completed all 10 Beginner C debugging challenges', unlocked: completed.length >= 10, icon: 'crown' }
       ],
       history: [

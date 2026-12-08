@@ -1,15 +1,11 @@
 import React from 'react';
 import {
   Shield,
-  Volume2,
-  VolumeX,
   RefreshCw,
   Lock,
   Unlock,
-  Radio,
   Clock
 } from 'lucide-react';
-import { sounds } from '../utils/soundEffects';
 import { formatCompetitionTimer } from '../utils/timer';
 
 interface AdminHeaderProps {
@@ -17,8 +13,8 @@ interface AdminHeaderProps {
   isUnlocked: boolean;
   competitionTimer?: number;
   onRefresh: () => void;
-  soundMuted: boolean;
-  setSoundMuted: (muted: boolean) => void;
+  soundMuted?: boolean;
+  setSoundMuted?: (muted: boolean) => void;
   onTogglePreviewPlayer?: () => void;
 }
 
@@ -27,15 +23,8 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   isUnlocked,
   competitionTimer = 0,
   onRefresh,
-  soundMuted,
-  setSoundMuted,
   onTogglePreviewPlayer
 }) => {
-  const handleSoundToggle = () => {
-    const isMuted = sounds.toggleMute();
-    setSoundMuted(isMuted);
-    if (!isMuted) sounds.playClick();
-  };
 
   return (
     <header className="h-16 px-6 bg-[#080B18]/90 border-b border-slate-800/80 backdrop-blur-xl flex items-center justify-between sticky top-0 z-30">
@@ -98,21 +87,11 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         {/* Refresh Telemetry */}
         <button
           type="button"
-          onClick={() => { sounds.playClick(); onRefresh(); }}
+          onClick={() => { onRefresh(); }}
           title="Refresh telemetry"
           className="p-2 rounded-xl bg-[#101528] border border-slate-800 hover:border-purple-500 text-slate-400 hover:text-white transition-all shadow-sm active:scale-95"
         >
           <RefreshCw className="w-4 h-4" />
-        </button>
-
-        {/* Audio Mute/Unmute */}
-        <button
-          type="button"
-          onClick={handleSoundToggle}
-          title={soundMuted ? "Unmute Audio FX" : "Mute Audio FX"}
-          className="p-2 rounded-xl bg-[#101528] border border-slate-800 hover:border-purple-500 text-slate-400 hover:text-white transition-all shadow-sm active:scale-95"
-        >
-          {soundMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-[#7C9BFF]" />}
         </button>
 
         {/* Optional Toggle Preview Player Mode */}
