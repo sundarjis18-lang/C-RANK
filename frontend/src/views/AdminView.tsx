@@ -300,7 +300,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
     const dateStr = now.toISOString().slice(0, 10);
     const timeStr = `${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
     link.href = url;
-    link.setAttribute('download', `PyRank_Participants_Directory_${dateStr}_${timeStr}.csv`);
+    link.setAttribute('download', `C-Rank_Participants_Directory_${dateStr}_${timeStr}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -613,7 +613,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 </div>
                 <div>
                   <h4 className="font-heading font-bold text-white text-sm">Problems Manager &rarr;</h4>
-                  <p className="text-[11px] font-mono text-slate-400 mt-0.5">Inspect all 10 Python challenges, code, and test cases.</p>
+                  <p className="text-[11px] font-mono text-slate-400 mt-0.5">Inspect all 10 C challenges, code, and test cases.</p>
                 </div>
               </div>
             </button>
@@ -1135,7 +1135,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
             <p className="text-xs font-mono text-slate-300 mb-6 leading-relaxed">
               {lockModal.action === 'unlock'
-                ? 'This will immediately unlock all 10 Python debugging challenges simultaneously across all active registered student panels. Students will be able to attempt any challenge.'
+                ? 'This will immediately unlock all 10 C programming debugging challenges simultaneously across all active registered student panels. Students will be able to attempt any challenge.'
                 : 'This will freeze all 10 challenges simultaneously. No new challenge attempts will be permitted. All existing student scores, rankings, and completed progress will be strictly preserved.'}
             </p>
 

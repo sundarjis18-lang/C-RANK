@@ -48,31 +48,15 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   onChallengeCompleted,
   onNextChallenge
 }) => {
-  // If challenge is not found or not provided, render friendly fallback
-  if (!challenge) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-8">
-        <h2 className="text-xl font-heading font-bold text-rose-500 mb-2">TELEMETRY LINK OFFLINE</h2>
-        <p className="text-sm text-slate-400 font-mono mb-6">Challenge checkpoint node was not found or is currently unreachable.</p>
-        <button
-          onClick={onBackToDashboard}
-          className="px-6 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#00F0FF] hover:text-black text-white font-mono text-xs uppercase font-bold transition-all shadow-[0_0_15px_rgba(8,124,255,0.4)]"
-        >
-          Return to Mission Control
-        </button>
-      </div>
-    );
-  }
-
   // Defensive data normalization
-  const starterCode = challenge.starterCode || challenge.starter_code || '';
-  const hints: string[] = Array.isArray(challenge.hints)
+  const starterCode = challenge?.starterCode || challenge?.starter_code || '';
+  const hints: string[] = Array.isArray(challenge?.hints)
     ? challenge.hints
-    : (typeof challenge.hints === 'string' && challenge.hints ? [challenge.hints] : []);
-  const testCases = Array.isArray(challenge.testCases) && challenge.testCases.length > 0
+    : (typeof challenge?.hints === 'string' && challenge.hints ? [challenge.hints] : []);
+  const testCases = Array.isArray(challenge?.testCases) && challenge.testCases.length > 0
     ? challenge.testCases
-    : (Array.isArray(challenge.test_cases) ? challenge.test_cases : []);
-  const functionName = challenge.function_name || challenge.functionName || 'solve';
+    : (Array.isArray(challenge?.test_cases) ? challenge.test_cases : []);
+  const functionName = challenge?.function_name || challenge?.functionName || 'main';
 
   const [code, setCode] = useState(starterCode);
   const [activeBottomTab, setActiveBottomTab] = useState<'tests' | 'terminal'>('tests');
@@ -80,7 +64,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Execution outputs
-  const [terminalOutput, setTerminalOutput] = useState<string>('PyRank Python 3.12 Compiler Online.\nReady for isolated execution...\n');
+  const [stdinInput, setStdinInput] = useState<string>(testCases[0]?.input || '');
+  const [terminalOutput, setTerminalOutput] = useState<string>('C-Rank GCC (C11) Compiler Online.\nReady for isolated C compilation & execution...\n');
   const [testResults, setTestResults] = useState<TestResult[]>([]);
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'success' | 'failed'>('idle');
   const [generalError, setGeneralError] = useState<string | null>(null);
@@ -89,7 +74,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
   // Hints state & Overall Point Penalty calculations
   const [revealedHints, setRevealedHints] = useState<number[]>([]);
-  const penaltyPerHint = Math.max(10, Math.round(challenge.points * 0.10));
+  const penaltyPerHint = Math.max(10, Math.round((challenge?.points || 100) * 0.10));
   const hintsUsed = revealedHints.length;
   const currentPenalty = hintsUsed * penaltyPerHint;
 
@@ -99,7 +84,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   // Countdown timer
   const [timeLeft, setTimeLeft] = useState(1200);
 
-  // Anti-Cheat: Copy & Paste Restriction (unlockable via Ctrl+Alt+1)
+  // Anti-Cheat: Copy & Paste Restriction (unlockable via Ctrl+Alt+5)
   const [copyPasteWarning, setCopyPasteWarning] = useState<string | null>(null);
   const [allowCopyPaste, setAllowCopyPaste] = useState<boolean>(() => {
     try {
@@ -121,8 +106,9 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.altKey && (e.key === '1' || e.code === 'Digit1')) {
+      if (e.ctrlKey && e.altKey && (e.key === '5' || e.code === 'Digit5' || e.code === 'Numpad5')) {
         e.preventDefault();
+        e.stopPropagation();
         setAllowCopyPaste((prev) => {
           const next = !prev;
           setCopyPasteWarning(
@@ -135,8 +121,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         });
       }
     };
-    window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    window.addEventListener('keydown', handleGlobalKeyDown, true);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown, true);
   }, []);
 
   const triggerCopyPasteWarning = (action: 'COPY' | 'PASTE') => {
@@ -208,6 +194,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
   useEffect(() => {
     setCode(starterCode);
+    setStdinInput(testCases[0]?.input || '');
     setSubmissionStatus('idle');
     setTestResults([]);
     setGeneralError(null);
@@ -215,7 +202,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
     setShowBadgeModal(false);
     setAwardedPoints(null);
     setTimeLeft(1200);
-  }, [challenge.id, starterCode]);
+  }, [challenge?.id, starterCode]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -223,6 +210,22 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // If challenge is not found or not provided, render friendly fallback
+  if (!challenge) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-8">
+        <h2 className="text-xl font-heading font-bold text-rose-500 mb-2">TELEMETRY LINK OFFLINE</h2>
+        <p className="text-sm text-slate-400 font-mono mb-6">Challenge checkpoint node was not found or is currently unreachable.</p>
+        <button
+          onClick={onBackToDashboard}
+          className="px-6 py-2.5 rounded-xl bg-[#087CFF] hover:bg-[#00F0FF] hover:text-black text-white font-mono text-xs uppercase font-bold transition-all shadow-[0_0_15px_rgba(8,124,255,0.4)]"
+        >
+          Return to Mission Control
+        </button>
+      </div>
+    );
+  }
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -263,13 +266,14 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
     setGeneralError(null);
 
     try {
-      const res = await api.executeCode(code);
+      const res = await api.executeCode(code, stdinInput);
       if (res.status === 'success') {
         sounds.playSuccess();
-        setTerminalOutput(`>>> HOLOGRAPHIC DIAGNOSTIC COMPILED (Runtime: ${res.runtime_ms}ms)\n${res.output || '[Program executed with exit code 0. Use print() to inspect variables.]'}`);
+        const warnText = res.error ? `\n\n[Warnings]\n${res.error}` : '';
+        setTerminalOutput(`>>> GCC C11 COMPILED & EXECUTED (Runtime: ${res.runtime_ms}ms)\n${res.output || '[Program executed with exit code 0. Use printf() to display output.]'}${warnText}`);
       } else {
         sounds.playError();
-        setTerminalOutput(`>>> COMPILATION/RUNTIME ERROR:\n${res.error || 'Execution crashed'}\n${res.output || ''}`);
+        setTerminalOutput(`>>> ${res.error || 'Compilation / Runtime Error'}\n${res.output || ''}`);
       }
     } catch (err: unknown) {
       sounds.playError();
@@ -377,7 +381,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         <div className="hidden xl:flex items-center gap-2">
           <div className="px-3 py-1 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/40 text-[#00F0FF] text-[11px] font-mono flex items-center gap-1.5 animate-pulse">
             <Cpu className="w-3.5 h-3.5" />
-            <span>Telemetry: {functionName}()</span>
+            <span>GCC C11: {functionName}()</span>
           </div>
           <div className="px-3 py-1 rounded-xl bg-purple-500/10 border border-purple-500/40 text-purple-300 text-[11px] font-mono flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5" />
@@ -434,62 +438,15 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <span className="text-[11px] font-mono text-slate-400">{challenge.category}</span>
           </div>
 
-          <div className="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 text-sm text-slate-300">
-            {/* Story Lore */}
-            <div className="p-3.5 rounded-2xl bg-[#080B18]/70 border border-[#F52245]/40 relative overflow-hidden">
-              <p className="text-[11px] font-mono font-bold text-[#F52245] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5" />
-                Subroutine Incident Report:
-              </p>
-              <p className="text-xs leading-relaxed text-slate-200 italic">
-                "{challenge.story}"
-              </p>
-            </div>
-
-            {/* Description */}
-            <div>
-              <h4 className="text-xs font-heading font-bold uppercase tracking-wider text-white mb-1">
-                Core Directive
+          <div className="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 text-sm text-slate-300">
+            {/* Small Paragraph Explanation */}
+            <div className="p-4 rounded-2xl bg-[#080B18]/85 border border-[#087CFF]/30">
+              <h4 className="text-xs font-heading font-bold uppercase tracking-wider text-[#00F0FF] mb-2">
+                Mission Explanation
               </h4>
-              <p className="text-xs leading-relaxed text-slate-300 font-mono">
+              <p className="text-xs sm:text-[13px] leading-relaxed text-slate-200 font-mono">
                 {challenge.description}
               </p>
-            </div>
-
-            {/* Instructions */}
-            <div>
-              <h4 className="text-xs font-heading font-bold uppercase tracking-wider text-[#00F0FF] mb-1">
-                Instructions & Specifications
-              </h4>
-              <div className="text-xs font-mono bg-[#080B18]/90 p-3.5 rounded-2xl border border-slate-800 whitespace-pre-line leading-relaxed text-slate-300">
-                {challenge.instructions}
-              </div>
-            </div>
-
-            {/* Expected Behaviour / Public Test Cases */}
-            <div>
-              <h4 className="text-xs font-heading font-bold uppercase tracking-wider text-amber-400 mb-1.5">
-                Sample Test Vectors
-              </h4>
-              <div className="space-y-2">
-                {testCases.filter(t => !t.hidden).map((tc, idx) => (
-                  <div key={idx} className="p-2.5 rounded-xl bg-[#080B18] border border-slate-800 font-mono text-xs">
-                    <div className="text-slate-400">
-                      <span className="text-[#00F0FF]">Invoke: </span>
-                      {functionName}{tc.input}
-                    </div>
-                    <div className="text-emerald-400 mt-0.5">
-                      <span className="text-slate-400">Yields: </span>
-                      {tc.expected}
-                    </div>
-                  </div>
-                ))}
-                {testCases.length === 0 && (
-                  <div className="p-2.5 rounded-xl bg-[#080B18] border border-slate-800 font-mono text-xs text-slate-500">
-                    Standard input verification vectors active.
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Tactical Smart Hints */}
@@ -568,7 +525,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
                 {/* Active File Tab */}
                 <div className="px-3 py-1 rounded-xl bg-[#080B18] border border-[#00F0FF]/40 text-[#00F0FF] font-mono text-xs font-bold flex items-center gap-1.5 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
-                  <span>solution.py</span>
+                  <span>solution.c</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                 </div>
               </div>
@@ -633,7 +590,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
               <Editor
                 height="100%"
-                defaultLanguage="python"
+                defaultLanguage="c"
+                language="c"
                 value={code}
                 onChange={(val) => setCode(val || '')}
                 onMount={handleEditorDidMount}
@@ -722,7 +680,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <div className="flex-1 p-4 overflow-y-auto font-mono text-xs bg-[#080B18]/95">
               {generalError && (
                 <div className="mb-3 p-3 rounded-xl bg-rose-950/80 border border-rose-500/60 text-rose-200">
-                  <strong className="block text-rose-400 uppercase font-bold mb-0.5">Runtime Exception:</strong>
+                  <strong className="block text-rose-400 uppercase font-bold mb-0.5">Compilation / Runtime Error:</strong>
                   <pre className="whitespace-pre-wrap text-[11px]">{generalError}</pre>
                 </div>
               )}
@@ -730,8 +688,22 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               {activeBottomTab === 'tests' && (
                 <div className="space-y-2">
                   {testResults.length === 0 ? (
-                    <div className="text-slate-500 italic py-6 text-center">
-                      Click "Run Code" or "Submit Solution" to trigger automated test evaluations.
+                    <div className="space-y-2">
+                      <p className="text-[11px] text-slate-400 mb-2">
+                        Visible sample test cases (click <strong className="text-white">Submit Solution</strong> to compile &amp; run all tests):
+                      </p>
+                      {testCases.filter(t => !t.hidden).map((tc, idx) => (
+                        <div key={idx} className="p-2.5 rounded-xl bg-black/50 border border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                          <div>
+                            <span className="text-[#00F0FF] text-[10px] uppercase block">Sample #{idx + 1} Input (stdin):</span>
+                            <pre className="text-white whitespace-pre-wrap break-words mt-0.5">{tc.input}</pre>
+                          </div>
+                          <div>
+                            <span className="text-slate-400 text-[10px] uppercase block">Expected Output:</span>
+                            <pre className="text-emerald-400 whitespace-pre-wrap break-words mt-0.5">{tc.expected}</pre>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   ) : (
                     testResults.map((r, idx) => (
@@ -755,24 +727,24 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                           </div>
                           <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${r.passed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
                             }`}>
-                            {r.passed ? 'PASS' : 'FAIL'}
+                            {r.passed ? 'Passed' : 'Failed'}
                           </span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] mt-2">
                           <div className="p-2 rounded-xl bg-black/50 border border-slate-800">
-                            <span className="text-slate-400 block text-[10px] uppercase">Input:</span>
-                            <span className="text-white truncate block">{r.input}</span>
+                            <span className="text-slate-400 block text-[10px] uppercase">Input (stdin):</span>
+                            <pre className="text-white whitespace-pre-wrap break-words mt-0.5">{r.input}</pre>
                           </div>
                           <div className="p-2 rounded-xl bg-black/50 border border-slate-800">
-                            <span className="text-slate-400 block text-[10px] uppercase">Expected:</span>
-                            <span className="text-emerald-400 truncate block">{r.expected}</span>
+                            <span className="text-slate-400 block text-[10px] uppercase">Expected Output:</span>
+                            <pre className="text-emerald-400 whitespace-pre-wrap break-words mt-0.5">{r.expected}</pre>
                           </div>
                           {!r.passed && (
                             <div className="col-span-full p-2 rounded-xl bg-rose-900/30 border border-rose-700/50">
                               <span className="text-rose-400 block text-[10px] uppercase">Actual Output:</span>
-                              <span className="text-white truncate block">{r.actual}</span>
-                              {r.error && <span className="text-rose-300 text-[10px] block mt-1">{r.error}</span>}
+                              <pre className="text-white whitespace-pre-wrap break-words mt-0.5">{r.actual}</pre>
+                              {r.error && <span className="text-rose-300 text-[10px] block mt-1 whitespace-pre-wrap">{r.error}</span>}
                             </div>
                           )}
                         </div>
@@ -783,8 +755,22 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               )}
 
               {activeBottomTab === 'terminal' && (
-                <div className="whitespace-pre-wrap leading-relaxed text-slate-300">
-                  {terminalOutput}
+                <div className="space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-[#10182B]/80 border border-slate-800">
+                    <label className="text-[11px] font-bold text-[#00F0FF] uppercase tracking-wider shrink-0">
+                      Program Input (stdin):
+                    </label>
+                    <input
+                      type="text"
+                      value={stdinInput}
+                      onChange={(e) => setStdinInput(e.target.value)}
+                      placeholder="Enter scanf() input values separated by spaces..."
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-[#080B18] border border-slate-700 focus:border-[#00F0FF] text-xs text-white font-mono outline-none"
+                    />
+                  </div>
+                  <div className="whitespace-pre-wrap leading-relaxed text-slate-300">
+                    {terminalOutput}
+                  </div>
                 </div>
               )}
             </div>
@@ -819,7 +805,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               {QUEST_BADGES[challenge.id]?.title || challenge.title}
             </h3>
             <p className="text-xs font-mono text-slate-300 mt-1 max-w-sm mx-auto leading-relaxed">
-              {QUEST_BADGES[challenge.id]?.description || 'Sector telemetry restored. This official completion badge has been awarded and equipped to your PyRank Dashboard!'}
+              {QUEST_BADGES[challenge.id]?.description || 'Sector telemetry restored. This official completion badge has been awarded and equipped to your C-Rank Dashboard!'}
             </p>
 
             <div className="mt-3 flex flex-col items-center gap-1">

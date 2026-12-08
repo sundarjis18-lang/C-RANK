@@ -50,8 +50,8 @@ export const ProgressionView: React.FC<ProgressionViewProps> = ({
         <div className="flex items-center gap-4">
           <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F52245] to-[#8B35FF] p-1 flex items-center justify-center shadow-[0_0_20px_rgba(245,34,69,0.5)]">
             <img 
-              src="/pyrank_banner.jpg" 
-              alt="Spider Emblem" 
+              src="/crank_icon.png" 
+              alt="C-Rank Emblem" 
               className="w-full h-full object-cover rounded-xl"
             />
           </div>
@@ -61,7 +61,7 @@ export const ProgressionView: React.FC<ProgressionViewProps> = ({
             </h3>
             <p className="text-xs font-mono text-slate-400 mt-0.5">
               {completedCount === 10 
-                ? 'All multiverse anchors stabilized! PyRank is fully secure.' 
+                ? 'All multiverse anchors stabilized! C-Rank is fully secure.' 
                 : `Next objective: Checkpoint #${String(completedCount + 1).padStart(2, '0')}`}
             </p>
           </div>

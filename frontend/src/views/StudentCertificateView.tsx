@@ -57,7 +57,7 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
     // Load template image
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = '/certificate_template.jpg';
+    img.src = '/certificate_template.jpg?v=crank2';
     await new Promise<void>((resolve, reject) => {
       if (img.complete && img.naturalWidth !== 0) {
         resolve();
@@ -181,7 +181,7 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
       const cleanName = displayEffectiveName.replace(/[^a-zA-Z0-9]/g, '_');
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `PyRank_Participation_Certificate_${cleanName}.png`;
+      a.download = `C-Rank_Participation_Certificate_${cleanName}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -245,17 +245,17 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
   // Compose in Gmail / Webmail
   const handleOpenInWebmail = () => {
     sounds.playClick();
-    const subject = encodeURIComponent(`Official Participation Certificate - PyRank 2026: ${displayEffectiveName}`);
+    const subject = encodeURIComponent(`Official Participation Certificate - C-Rank 2026: ${displayEffectiveName}`);
     const body = encodeURIComponent(
       `Dear ${displayEffectiveName},
 
-Congratulations on your active participation in PyRank 2026: PyRank Python Debugging Arena organized by the Programming Club of SRCAS!
+Congratulations on your active participation in C-Rank 2026: C Programming Debugging Arena organized by the Programming Club of SRCAS!
 
 OFFICIAL CREDENTIAL DETAILS:
 • Recipient Name: ${displayEffectiveName}
 • Department: ${displayEffectiveDept}
 • College Register No: ${user.reg_number || 'RA0000'}
-• Event: PyRank 2026: Python Debugging Competition
+• Event: C-Rank 2026: C Programming Debugging Competition
 • Organizing Body: Programming Club & Department of Computer Science, SRCAS
 • Credential Hash: ${certHash}
 • Verification Portal: https://pyrank.edu/verify
@@ -284,7 +284,7 @@ Keep Coding. Keep Conquering.`
             PARTICIPANT CERTIFICATE
           </h1>
           <p className="text-xs font-mono text-slate-400 mt-1">
-            Official certificate of participation for PyRank: Python Debugging Competition, SRCAS.
+            Official certificate of participation for C-Rank: C Programming Debugging Competition, SRCAS.
           </p>
         </div>
 
@@ -442,16 +442,16 @@ Keep Coding. Keep Conquering.`
       >
         {/* Clean Official Certificate Template Background */}
         <img
-          src="/certificate_template.jpg"
-          alt="PyRank Official Participant Certificate"
+          src="/certificate_template.jpg?v=crank2"
+          alt="C-Rank Official Participant Certificate"
           className="w-full h-full object-contain pointer-events-none"
         />
 
-        {/* Dynamic Cursive Student Name (positioned directly above the underline at 41.5%) */}
+        {/* Dynamic Cursive Student Name (positioned directly above the underline) */}
         <div
           className="absolute pointer-events-none text-center"
           style={{
-            top: '41.5%',
+            top: '44.2%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
             width: '76%',
@@ -572,7 +572,7 @@ Keep Coding. Keep Conquering.`
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Certificate Type:</span>
-                  <span className="text-emerald-400 font-bold">Participation (PyRank)</span>
+                  <span className="text-emerald-400 font-bold">Participation (C-Rank)</span>
                 </div>
               </div>
 

@@ -64,7 +64,22 @@ def init_db():
         pass
 
     try:
+        cursor.execute("ALTER TABLE submissions ADD COLUMN language TEXT DEFAULT 'python'")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
         cursor.execute("ALTER TABLE users ADD COLUMN department TEXT DEFAULT ''")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        cursor.execute("ALTER TABLE users ADD COLUMN legacy_python_points INTEGER DEFAULT 0")
+    except sqlite3.OperationalError:
+        pass
+
+    try:
+        cursor.execute("ALTER TABLE users ADD COLUMN legacy_python_completed TEXT DEFAULT '[]'")
     except sqlite3.OperationalError:
         pass
     
@@ -140,7 +155,7 @@ def init_db():
             json.dumps(ch["test_cases"]), ch["function_name"]
         ))
             
-    # Seed mock students and admin
+    # Seed mock students and admin (10 Beginner C challenges * 100 pts = 1,000 max pts)
     seed_users = [
         {
             "name": "Miles Morales",
@@ -148,7 +163,7 @@ def init_db():
             "reg_number": "RA2111003010255",
             "password": "pyrank2026",
             "avatar": "miles",
-            "points": 1800,
+            "points": 1000,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
             "time_spent_seconds": 2340, # ~39 mins
             "role": "student"
@@ -159,7 +174,7 @@ def init_db():
             "reg_number": "RA2111003010389",
             "password": "pyrank2026",
             "avatar": "gwen",
-            "points": 1500,
+            "points": 900,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8, 9]),
             "time_spent_seconds": 3120,
             "role": "student"
@@ -170,7 +185,7 @@ def init_db():
             "reg_number": "RA2111003010411",
             "password": "pyrank2026",
             "avatar": "avatar-blue",
-            "points": 1200,
+            "points": 800,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8]),
             "time_spent_seconds": 3890,
             "role": "student"
@@ -181,7 +196,7 @@ def init_db():
             "reg_number": "RA2111003010530",
             "password": "pyrank2026",
             "avatar": "avatar-gold",
-            "points": 800,
+            "points": 600,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6]),
             "time_spent_seconds": 2800,
             "role": "student"
@@ -192,7 +207,7 @@ def init_db():
             "reg_number": "RA2111003010672",
             "password": "pyrank2026",
             "avatar": "avatar-purple",
-            "points": 600,
+            "points": 500,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5]),
             "time_spent_seconds": 1950,
             "role": "student"
@@ -225,7 +240,7 @@ def init_db():
             "reg_number": "admin",
             "password": "pg123",
             "avatar": "symbiote",
-            "points": 1800,
+            "points": 1000,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
             "time_spent_seconds": 1200,
             "role": "admin"
@@ -244,6 +259,38 @@ def init_db():
                 u["avatar"], u["points"], u["completed_challenges"],
                 u["time_spent_seconds"], u["role"], now_str
             ))
+
+    # One-time migration from legacy Python challenge progress to C Programming Arena:
+    # Preserve all registered student accounts and profiles, but do not carry over old Python
+    # challenge completions as C challenge completions.
+    cursor.execute("SELECT value FROM competition_config WHERE key = 'c_arena_migrated'")
+    if not cursor.fetchone():
+        seed_point_map = {u["email"]: u["points"] for u in seed_users}
+        for email, new_pts in seed_point_map.items():
+            cursor.execute("UPDATE users SET points = ? WHERE email = ?", (new_pts, email))
+
+        cursor.execute("""
+            SELECT id, email, points, completed_challenges
+            FROM users
+            WHERE role = 'student' AND email NOT LIKE '%@pyrank.edu'
+        """)
+        for row in cursor.fetchall():
+            old_completed = row["completed_challenges"] or "[]"
+            old_points = row["points"] or 0
+            if old_points > 0 or (old_completed not in ("[]", "")):
+                cursor.execute("""
+                    UPDATE users
+                    SET legacy_python_points = ?,
+                        legacy_python_completed = ?,
+                        points = 0,
+                        completed_challenges = '[]'
+                    WHERE id = ?
+                """, (old_points, old_completed, row["id"]))
+
+        cursor.execute("""
+            INSERT INTO competition_config (key, value) VALUES ('c_arena_migrated', '1')
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value
+        """)
             
     conn.commit()
     conn.close()

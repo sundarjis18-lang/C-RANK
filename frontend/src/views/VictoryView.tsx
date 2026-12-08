@@ -63,8 +63,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
       {/* Background Cinematic Spider Emblem */}
       <div className="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
         <img 
-          src="/pyrank_banner.jpg" 
-          alt="PyRank Banner" 
+          src="/crank_banner.png" 
+          alt="C-Rank Banner" 
           className="w-[800px] h-[800px] object-cover rounded-full blur-2xl"
         />
       </div>
@@ -75,8 +75,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
         <div className="inline-block relative group animate-bounce">
           <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl p-2 bg-gradient-to-br from-[#F52245] via-amber-400 to-[#087CFF] shadow-[0_0_60px_rgba(245,34,69,0.8)] border-2 border-white mx-auto">
             <img 
-              src="/pyrank_banner.jpg" 
-              alt="PyRank Emblem" 
+              src="/crank_icon.png" 
+              alt="C-Rank Emblem" 
               className="w-full h-full object-cover rounded-2xl"
             />
           </div>
@@ -100,7 +100,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
           <div className="glass-panel p-5 rounded-2xl border border-amber-500/40 text-center shadow-[0_0_20px_rgba(251,191,36,0.2)]">
             <span className="text-[11px] font-mono text-slate-400 uppercase">Total Score</span>
             <p className="font-heading font-black text-3xl text-amber-400 mt-1">
-              1,800 <span className="text-xs font-mono font-normal text-slate-400">/ 1800</span>
+              {(user?.points ?? 1000).toLocaleString()} <span className="text-xs font-mono font-normal text-slate-400">/ 1000</span>
             </p>
           </div>
 

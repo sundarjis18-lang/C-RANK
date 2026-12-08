@@ -34,7 +34,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const avatarInfo = (user && user.avatar && PLAYER_AVATARS[user.avatar]) || PLAYER_AVATARS.classic;
   const completedCount = user?.completed_challenges?.length || 0;
   const levelNumber = Math.max(1, completedCount + 2);
-  const xpPercent = Math.min(100, Math.round(((user?.points || 0) / 1800) * 100));
+  const xpPercent = Math.min(100, Math.round(((user?.points || 0) / 1000) * 100));
 
   const isViewingAdmin = activeTab === 'admin' || user?.role === 'admin';
 
@@ -63,16 +63,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <div className="relative w-11 h-11 rounded-2xl p-1 bg-gradient-to-br from-[#087CFF] via-[#00F0FF] to-[#8B35FF] shadow-[0_0_20px_rgba(8,124,255,0.4)] group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all flex items-center justify-center shrink-0">
             <div className="w-full h-full bg-black rounded-xl p-0.5 flex items-center justify-center overflow-hidden">
-              <img src="/pyrank_icon.png" alt="PyRank Logo" className="w-full h-full object-contain" />
+              <img src="/crank_icon.png" alt="C-Rank Logo" className="w-full h-full object-contain" />
             </div>
           </div>
           <div>
             <span className="font-heading font-black text-lg tracking-wider bg-gradient-to-r from-white via-[#00F0FF] to-[#087CFF] bg-clip-text text-transparent block leading-tight">
-              PYRANK
+              C-RANK
             </span>
             <span className="text-[10px] font-mono text-slate-400 tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              PYRANK
+              C-RANK
             </span>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               ></div>
             </div>
             <p className="text-[10px] font-mono text-slate-500 mt-2">
-              {user.points} / 1800 Arena PTS
+              {user.points} / 1000 Arena PTS
             </p>
           </div>
         )}

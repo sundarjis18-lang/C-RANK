@@ -10,82 +10,82 @@ export interface QuestBadgeInfo {
 export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
   1: {
     id: 1,
-    title: 'THE BROKEN CALCULATOR',
+    title: 'NUMBER DETECTIVE',
     image: '/badges/badge_01.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Network sensor syntax diagnostics repaired.'
+    description: 'If-else positive, negative, and zero checks repaired in C.'
   },
   2: {
     id: 2,
-    title: 'VARIABLE IDENTITY CRISIS',
+    title: 'THE BIGGER WINNER',
     image: '/badges/badge_02.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Flight HUD telemetry data types synchronized.'
+    description: 'Relational operators and equality comparison synchronized.'
   },
   3: {
     id: 3,
-    title: 'THE INFINITE WEB LOOP',
+    title: 'LEAP YEAR CHECK',
     image: '/badges/badge_03.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Web-Shooter chrono matrix index boundary and loop patched.'
+    description: 'Logical operators and leap year rules debugged.'
   },
   4: {
     id: 4,
-    title: 'THE SCRAMBLED MESSAGE',
+    title: 'THE SUM MISSION',
     image: '/badges/badge_04.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Network encrypted telemetry frequency cipher decoded.'
+    description: 'For loop summation and accumulator initialization fixed.'
   },
   5: {
     id: 5,
-    title: 'THE LOGIC TRAP',
+    title: 'FACTORIAL FAILURE',
     image: '/badges/badge_05.png',
-    difficulty: 'Intermediate',
-    points: 150,
-    description: 'Multiversal network portal registry successfully repaired.'
+    difficulty: 'Beginner',
+    points: 100,
+    description: 'Loop range and multiplication factorial logic repaired.'
   },
   6: {
     id: 6,
-    title: 'THE LOST WEB DATABASE',
+    title: 'DIGIT SUM PUZZLE',
     image: '/badges/badge_06.png',
-    difficulty: 'Intermediate',
-    points: 150,
-    description: 'Power grid database records and clusters restored.'
+    difficulty: 'Beginner',
+    points: 100,
+    description: 'While loop digit extraction with modulus and division restored.'
   },
   7: {
     id: 7,
-    title: 'THE FUNCTION FAILURE',
+    title: 'REVERSE THE CODE',
     image: '/badges/badge_07.png',
-    difficulty: 'Intermediate',
-    points: 200,
-    description: 'Quantum telemetry function invocation pipeline stabilized.'
+    difficulty: 'Beginner',
+    points: 100,
+    description: 'Digit reversal loop and place-value shifting repaired.'
   },
   8: {
     id: 8,
-    title: 'THE MISSING MISSION FILE',
+    title: 'VOWEL HUNTER',
     image: '/badges/badge_08.png',
-    difficulty: 'Intermediate',
-    points: 200,
-    description: 'Secure telemetry drone mission file recovered.'
+    difficulty: 'Beginner',
+    points: 100,
+    description: 'Character input and vowel/consonant matching fixed.'
   },
   9: {
     id: 9,
-    title: 'THE MULTI-BUG OUTBREAK',
+    title: 'ARRAY MINIMUM HUNT',
     image: '/badges/badge_09.png',
-    difficulty: 'Hard',
-    points: 250,
-    description: 'Multithreaded neural sensor race conditions synchronized.'
+    difficulty: 'Beginner',
+    points: 100,
+    description: '1D array traversal and minimum element comparison fixed.'
   },
   10: {
     id: 10,
-    title: 'NEURAL NETWORK SYSTEM RECOVERY',
+    title: 'THE PASS OR FAIL MISSION',
     image: '/badges/badge_10.png',
-    difficulty: 'Hard',
-    points: 300,
-    description: 'The Quantum Nexus Core stabilized. Network saved!'
+    difficulty: 'Beginner',
+    points: 100,
+    description: 'All C arrays, loops, average, and pass/fail checks stabilized!'
   }
 };

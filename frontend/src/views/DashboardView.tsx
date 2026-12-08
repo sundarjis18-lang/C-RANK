@@ -60,7 +60,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div>
             <p className="text-[10px] font-mono text-slate-400 uppercase">Total Score</p>
             <p className="text-2xl font-heading font-black text-white mt-0.5">
-              {totalPoints} <span className="text-xs font-mono font-normal text-slate-500">/ 1800</span>
+              {totalPoints} <span className="text-xs font-mono font-normal text-slate-500">/ 1000</span>
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
           <div>
             <h3 className="font-heading text-lg font-bold text-white tracking-wide flex items-center gap-2">
-              <span>WEB MATRIX ARENA ACCESS</span>
+              <span>C PROGRAMMING DEBUGGING ARENA</span>
               <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${globalUnlocked
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                   : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
@@ -205,8 +205,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </h3>
             <p className="text-xs font-mono text-slate-400 mt-1 max-w-xl leading-relaxed">
               {globalUnlocked
-                ? 'All 10 dimensional coding nodes are accessible on the Web Matrix navigation grid. Select any checkpoint to solve Python debugging quests.'
-                : 'The competition arena is currently locked by the Overseer. Checkpoint nodes will unlock simultaneously when the competition begins.'}
+                ? 'All 10 Beginner C programming challenges (100 pts each) are accessible on the Code Matrix grid. Select any checkpoint to debug and compile C code.'
+                : 'The C Programming Debugging Arena is currently locked by the Overseer. Checkpoint nodes will unlock simultaneously when the competition begins.'}
             </p>
           </div>
         </div>

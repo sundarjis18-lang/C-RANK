@@ -20,7 +20,7 @@ from database import (
 )
 from executor import execute_user_code, test_user_solution
 
-app = FastAPI(title="PyRank Arena API", version="2.0.0")
+app = FastAPI(title="C-Rank Arena API", version="2.0.0")
 
 # Enable high-throughput GZip compression for LAN bandwidth efficiency
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -59,6 +59,7 @@ class RegisterRequest(BaseModel):
 
 class ExecuteCodeRequest(BaseModel):
     code: str
+    stdin: Optional[str] = ""
 
 class SubmitCodeRequest(BaseModel):
     user_id: int
@@ -135,7 +136,7 @@ def login(req: LoginRequest):
                 now_iso = datetime.utcnow().isoformat()
                 cursor.execute("""
                     INSERT INTO users (name, email, reg_number, password, avatar, points, completed_challenges, time_spent_seconds, role, created_at)
-                    VALUES ('admin', 'admin@pyrank.edu', 'admin', 'pg123', 'symbiote', 1800, '[]', 0, 'admin', ?)
+                    VALUES ('admin', 'admin@pyrank.edu', 'admin', 'pg123', 'symbiote', 1000, '[]', 0, 'admin', ?)
                 """, (now_iso,))
                 conn.commit()
                 admin_id = cursor.lastrowid
@@ -156,7 +157,7 @@ def login(req: LoginRequest):
                     "email": admin_user["email"],
                     "reg_number": "admin",
                     "avatar": "symbiote",
-                    "points": admin_user["points"] or 1800,
+                    "points": admin_user["points"] or 1000,
                     "completed_challenges": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
                     "time_spent_seconds": admin_user["time_spent_seconds"] or 1200,
                     "role": "admin"
@@ -376,8 +377,8 @@ def test_smtp_configuration(req: TestEmailRequest):
         import smtplib
         from email.mime.text import MIMEText
 
-        msg = MIMEText("This is an official test email from the PyRank Python Debugging Arena. Your SMTP configuration is working perfectly!", "plain")
-        msg["Subject"] = "PyRank Arena - SMTP Email Test Successful"
+        msg = MIMEText("This is an official test email from the C-Rank C Programming Debugging Arena. Your SMTP configuration is working perfectly!", "plain")
+        msg["Subject"] = "C-Rank Arena - SMTP Email Test Successful"
         msg["From"] = cfg["smtp_from"] or cfg["smtp_user"]
         msg["To"] = req.recipient_email
 
@@ -440,7 +441,7 @@ def send_certificate_email(req: EmailCertificateRequest):
             dept_display = (req.department or "General").strip().upper()
 
             msg = MIMEMultipart("related")
-            msg["Subject"] = f"Official {cert_type} Certificate - PyRank 2026: Python Debugging Arena"
+            msg["Subject"] = f"Official {cert_type} Certificate - C-Rank 2026: C Programming Debugging Arena"
             msg["From"] = smtp_from
             msg["To"] = req.recipient_email
 
@@ -448,7 +449,7 @@ def send_certificate_email(req: EmailCertificateRequest):
             <html>
             <body style="font-family: Arial, sans-serif; background-color: #080B18; color: #F5F7FF; padding: 30px;">
                 <div style="max-width: 650px; margin: auto; background: #0c1630; border: 2px solid #00F0FF; border-radius: 20px; padding: 30px; text-align: center;">
-                    <h1 style="color: #00F0FF; margin-bottom: 5px;">PYRANK 2026</h1>
+                    <h1 style="color: #00F0FF; margin-bottom: 5px;">C-RANK 2026</h1>
                     <p style="color: #94A3B8; font-size: 13px; text-transform: uppercase;">Official Verified Credential • SRCAS Programming Club</p>
                     <hr style="border: 1px solid #087CFF; margin: 20px 0;">
                     <h2 style="color: #FFFFFF;">CERTIFICATE OF {cert_type.upper()}</h2>
@@ -456,7 +457,7 @@ def send_certificate_email(req: EmailCertificateRequest):
                     <h2 style="color: #38BDF8; font-size: 26px; text-transform: uppercase; margin: 10px 0;">{req.student_name}</h2>
                     <p style="color: #00F0FF; font-weight: bold; font-size: 14px;">{dept_display} • REGISTER NO: {req.reg_number}</p>
                     <p style="color: #CBD5E1; font-size: 13px; margin: 20px auto; max-width: 500px; line-height: 1.6;">
-                        In recognition of commendable participation and technical excellence in the PyRank Python Debugging Arena.
+                        In recognition of commendable participation and technical excellence in the C-Rank C Programming Debugging Arena.
                     </p>
                     <p style="color: #64748B; font-size: 11px; margin-top: 25px;">
                         AUTHENTICITY TOKEN: {req.cert_hash or 'VERIFIED-PYR-2026'}
@@ -471,7 +472,7 @@ def send_certificate_email(req: EmailCertificateRequest):
                 try:
                     img_data = base64.b64decode(req.png_base64.split(",")[1])
                     img_part = MIMEImage(img_data)
-                    img_part.add_header('Content-Disposition', 'attachment', filename=f"PyRank_{req.cert_type}_Certificate.png")
+                    img_part.add_header('Content-Disposition', 'attachment', filename=f"C-Rank_{req.cert_type}_Certificate.png")
                     msg.attach(img_part)
                 except Exception as ex:
                     print(f"Error attaching image to email: {ex}")
@@ -572,12 +573,14 @@ def list_challenges(user_id: Optional[int] = None):
     cursor = conn.cursor()
     
     completed_ids = []
+    is_admin_user = False
     if user_id:
         cursor.execute("SELECT id, completed_challenges, role FROM users WHERE id = ?", (user_id,))
         user_row = cursor.fetchone()
         if not user_row:
             conn.close()
             raise HTTPException(status_code=401, detail="PLAYER_REMOVED")
+        is_admin_user = (user_row["role"] == "admin")
         if user_row and user_row["completed_challenges"]:
             try:
                 completed_ids = json.loads(user_row["completed_challenges"]) if isinstance(user_row["completed_challenges"], str) else user_row["completed_challenges"]
@@ -593,6 +596,7 @@ def list_challenges(user_id: Optional[int] = None):
     rows = cursor.fetchall()
     conn.close()
     
+    can_view_details = bool(global_unlocked) or is_admin_user
     result = []
     for r in rows:
         cid = r["id"]
@@ -601,17 +605,25 @@ def list_challenges(user_id: Optional[int] = None):
         # When global unlocked is active, challenges are accessible, EXCEPT already completed quests which are locked after receiving the badge!
         is_unlocked = bool(global_unlocked) and not is_completed
         
-        raw_hints = json.loads(r["hints"]) if r["hints"] else []
-        raw_tests = json.loads(r["test_cases"]) if r["test_cases"] else []
-        public_tests = []
-        for t in raw_tests:
-            if t.get("hidden", False):
-                public_tests.append({"input": "SECRET_TEST_CASE", "expected": "HIDDEN", "hidden": True})
-            else:
-                public_tests.append(t)
+        if can_view_details:
+            raw_hints = json.loads(r["hints"]) if r["hints"] else []
+            raw_tests = json.loads(r["test_cases"]) if r["test_cases"] else []
+            public_tests = []
+            for t in raw_tests:
+                if t.get("hidden", False):
+                    public_tests.append({"input": "SECRET_TEST_CASE", "expected": "HIDDEN", "hidden": True})
+                else:
+                    public_tests.append(t)
 
-        expected_output = public_tests[0]["expected"] if public_tests else "Verified Program Output"
-        starter_code = r["starter_code"] or ""
+            expected_output = public_tests[0]["expected"] if public_tests else "Verified Program Output"
+            starter_code = r["starter_code"] or ""
+            instructions = r["instructions"] or ""
+        else:
+            raw_hints = []
+            public_tests = []
+            expected_output = "LOCKED"
+            starter_code = "// Challenge is currently locked by the Overseer."
+            instructions = "Locked until competition begins."
 
         result.append({
             "id": cid,
@@ -621,7 +633,7 @@ def list_challenges(user_id: Optional[int] = None):
             "category": r["category"],
             "story": r["story"],
             "description": r["description"],
-            "instructions": r["instructions"],
+            "instructions": instructions,
             "hints": raw_hints,
             "starter_code": starter_code,
             "starterCode": starter_code,
@@ -716,7 +728,7 @@ def get_challenge(challenge_id: int, user_id: Optional[int] = None):
 def execute_code(req: ExecuteCodeRequest):
     if not get_global_unlocked_status():
         raise HTTPException(status_code=403, detail="Arena is currently LOCKED by Overseer. Code execution is disabled.")
-    res = execute_user_code(req.code)
+    res = execute_user_code(req.code, req.stdin or "")
     return res
 
 @app.post("/api/submit")
@@ -765,12 +777,12 @@ def submit_solution(req: SubmitCodeRequest):
     total_count = test_outcome.get("total_count", len(test_cases))
     
     now_str = datetime.utcnow().isoformat()
-    hints_count = max(0, req.hints_used or 0)
+    hints_count = min(3, max(0, req.hints_used or 0))
     
     # Record submission with hints_used tracked
     cursor.execute("""
-        INSERT INTO submissions (user_id, challenge_id, code, passed, passed_count, total_count, test_results, runtime_ms, hints_used, timestamp)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO submissions (user_id, challenge_id, code, passed, passed_count, total_count, test_results, runtime_ms, hints_used, language, timestamp)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'c', ?)
     """, (
         req.user_id, req.challenge_id, req.code, 1 if all_passed else 0,
         passed_count, total_count, json.dumps(test_outcome.get("results", [])),
@@ -948,43 +960,43 @@ def get_profile(user_id: int):
     achievements = [
         {
             "id": "first_web_slinger",
-            "name": "First Web Slinger",
-            "desc": "Repaired Challenge 01 (Oscorp Web-Sensors)",
+            "name": "First C Patch",
+            "desc": "Repaired Challenge 01 (Number Detective)",
             "unlocked": 1 in completed,
             "icon": "zap"
         },
         {
             "id": "bug_hunter",
             "name": "Bug Hunter",
-            "desc": "Conquered at least 3 debugging missions",
+            "desc": "Conquered at least 3 C debugging missions",
             "unlocked": len(completed) >= 3,
             "icon": "shield"
         },
         {
             "id": "syntax_smasher",
-            "name": "Syntax Smasher",
-            "desc": "Cleared all 4 Beginner sector systems",
+            "name": "Control Flow Master",
+            "desc": "Cleared Beginner Challenges 01 through 04",
             "unlocked": all(i in completed for i in [1, 2, 3, 4]),
             "icon": "code"
         },
         {
             "id": "code_defender",
-            "name": "Code Defender",
-            "desc": "Completed all 4 Intermediate sector systems",
+            "name": "Loop & Logic Defender",
+            "desc": "Completed Beginner Challenges 05 through 08",
             "unlocked": all(i in completed for i in [5, 6, 7, 8]),
             "icon": "award"
         },
         {
             "id": "master_debugger",
-            "name": "Master Debugger",
-            "desc": "Conquered Hard Challenge 09 Nanite Queue",
+            "name": "Array Specialist",
+            "desc": "Conquered Challenge 09 (Array Minimum Hunt)",
             "unlocked": 9 in completed,
             "icon": "cpu"
         },
         {
             "id": "spiderverse_champion",
-            "name": "Spider-Verse Champion",
-            "desc": "Saved the entire Spider-Verse by completing all 10 challenges",
+            "name": "C Arena Champion",
+            "desc": "Completed all 10 Beginner C debugging challenges",
             "unlocked": len(completed) >= 10,
             "icon": "crown"
         }
@@ -1192,7 +1204,7 @@ def export_participants_sheet():
         ])
         
     csv_bytes = output.getvalue().encode('utf-8-sig')
-    filename = f"pyrank_participants_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+    filename = f"crank_participants_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
     return Response(
         content=csv_bytes,
         media_type="text/csv",
@@ -1273,10 +1285,16 @@ if os.path.exists(DIST_DIR):
             raise HTTPException(status_code=404, detail="API endpoint not found")
         target = os.path.join(DIST_DIR, full_path)
         if full_path and os.path.exists(target) and os.path.isfile(target):
-            return FileResponse(target)
+            return FileResponse(
+                target,
+                headers={"Cache-Control": "no-cache, no-store, must-revalidate"}
+            )
         index_file = os.path.join(DIST_DIR, "index.html")
         if os.path.exists(index_file):
-            return FileResponse(index_file)
+            return FileResponse(
+                index_file,
+                headers={"Cache-Control": "no-cache, no-store, must-revalidate"}
+            )
         raise HTTPException(status_code=404, detail="Frontend production build not found. Please run 'npm run build'.")
 
 

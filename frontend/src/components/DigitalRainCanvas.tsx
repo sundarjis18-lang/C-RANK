@@ -24,8 +24,8 @@ export const DigitalRainCanvas: React.FC<DigitalRainCanvasProps> = ({ opacity = 
     };
     window.addEventListener('resize', handleResize);
 
-    // Characters: python symbols, hex, katakana
-    const chars = 'PYRANK0123456789DEF<>/{}[]+=*~#$!?λπΩ';
+    // Characters: C symbols, hex, cyber glyphs
+    const chars = 'CRANK0123456789DEF<>/{}[]+=*~#$!?λπΩ';
     const fontSize = 14;
     const columns = Math.floor(width / fontSize);
     const drops: number[] = [];

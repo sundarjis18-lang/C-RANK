@@ -50,20 +50,20 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
   const [rankPlace, setRankPlace] = useState<'1ST' | '2ND' | '3RD' | 'PARTICIPATION'>('1ST');
 
   const getRankTemplateSrc = (rank: '1ST' | '2ND' | '3RD' | 'PARTICIPATION') => {
-    if (rank === '1ST') return '/certificate_rank1_template.jpg';
-    if (rank === '2ND') return '/certificate_rank2_template.jpg';
-    if (rank === '3RD') return '/certificate_rank3_template.jpg';
-    return '/certificate_template.jpg';
+    if (rank === '1ST') return '/certificate_rank1_template.jpg?v=crank2';
+    if (rank === '2ND') return '/certificate_rank2_template.jpg?v=crank2';
+    if (rank === '3RD') return '/certificate_rank3_template.jpg?v=crank2';
+    return '/certificate_template.jpg?v=crank2';
   };
 
   const isRankCert = rankPlace === '1ST' || rankPlace === '2ND' || rankPlace === '3RD';
 
-  const [customEventTitle, setCustomEventTitle] = useState('PYRANK 2026: PYRANK PYTHON DEBUGGING ARENA');
+  const [customEventTitle, setCustomEventTitle] = useState('C-RANK 2026: C PROGRAMMING DEBUGGING ARENA');
   const [customOrg, setCustomOrg] = useState('PROGRAMMING CLUB & DEPARTMENT OF COMPUTER SCIENCE');
   const [customDate, setCustomDate] = useState('November 28, 2026');
   const [signatory1Name, setSignatory1Name] = useState('Dr. K. R. Sharma');
   const [signatory1Role, setSignatory1Role] = useState('Faculty Coordinator, CSE');
-  const [signatory2Name, setSignatory2Name] = useState('PyRank Convener');
+  const [signatory2Name, setSignatory2Name] = useState('C-Rank Convener');
   const [signatory2Role, setSignatory2Role] = useState('Programming Club Lead');
   const [themeTemplate, setThemeTemplate] = useState<'cyber' | 'gold' | 'emerald'>('gold');
 
@@ -237,7 +237,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
       const cleanName = effectiveName.replace(/[^a-zA-Z0-9]/g, '_');
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `PyRank_${rankPlace}_Certificate_${cleanName}.png`;
+      a.download = `C-Rank_${rankPlace}_Certificate_${cleanName}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -628,7 +628,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
               <img
                 key={rankPlace}
                 src={getRankTemplateSrc(rankPlace)}
-                alt={`PyRank ${rankPlace} Certificate`}
+                alt={`C-Rank ${rankPlace} Certificate`}
                 className="w-full h-full object-contain pointer-events-none"
               />
 
@@ -636,7 +636,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
               <div
                 className="absolute pointer-events-none text-center"
                 style={{
-                  top: isRankCert ? '43.2%' : '41.5%',
+                  top: isRankCert ? '46.2%' : '44.2%',
                   left: isRankCert ? '52.7%' : '50%',
                   transform: 'translate(-50%, -50%)',
                   width: isRankCert ? '62%' : '76%',

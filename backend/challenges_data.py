@@ -1,716 +1,592 @@
 """
-PYRANK: THE ULTIMATE PYTHON DEBUGGING ARENA
-Challenge Data Specifications & Test Cases
+PYRANK: C PROGRAMMING DEBUGGING ARENA
+10 Beginner-Level C Debugging Challenges & Test Cases
 """
 
 CHALLENGES = [
     {
         "id": 1,
-        "title": "The Broken Calculator",
+        "title": "Number Detective",
         "difficulty": "Beginner",
         "points": 100,
-        "category": "Syntax",
-        "story": "The network telemetry sensors are dropping connection packets due to syntax corruption in the logger. Patch the malformed Python statements before the system goes completely offline!",
-        "description": "Fix the syntax errors in the `calculate_web_fluid_pressure` function. The code fails to compile due to missing colons, unbalanced parentheses, and an invalid keyword.",
+        "category": "If-Else Conditions",
+        "story": "The number classification sensor is reporting zero as positive and failing to compile on the final line. Debug the conditional branches!",
+        "description": "Identify whether an integer entered by the user is positive, negative, or zero, and print Positive, Negative, or Zero.",
         "instructions": (
-            "1. Inspect the function `calculate_web_fluid_pressure(nozzle_diameter, fluid_density)`.\n"
-            "2. Fix syntax errors: ensure colons are present on conditional/def statements, correct variable spelling, and balanced parentheses.\n"
-            "3. The function must return `round(pressure, 2)` where `pressure = (fluid_density * 9.81) / (nozzle_diameter ** 2)` if nozzle_diameter > 0, else 0.0."
+            "1. Read an integer `num` using `scanf(\"%d\", &num)`.\n"
+            "2. Fix the `if` condition so `0` is not treated as positive (`>` instead of `>=`).\n"
+            "3. Fix the `else if` condition to check `num < 0` for Negative.\n"
+            "4. Fix the missing semicolon on the `Zero` output line.\n"
+            "5. Expected outputs: `Positive`, `Negative`, or `Zero`."
         ),
         "hints": [
-            "Check for missing colons `:` after the function signature and the `if` statement.",
-            "Make sure parentheses are properly paired in the mathematical calculation.",
-            "Check if `elif` or `else` is used correctly."
+            "Zero is neither positive nor negative, so positive numbers must satisfy `num > 0` (not `num >= 0`).",
+            "Check the second condition: negative numbers satisfy `num < 0`.",
+            "Every `printf(...)` statement in C must end with a semicolon `;`."
         ],
         "starter_code": (
-            "# Network Sensor Diagnostic Subroutine\n"
-            "# BUG ALERT: Multiple syntax errors prevent compilation\n\n"
-            "def calculate_web_fluid_pressure(nozzle_diameter, fluid_density)\n"
-            "    if nozzle_diameter <= 0\n"
-            "        return 0.0\n"
-            "    esle:\n"
-            "        pressure = (fluid_density * 9.81) / (nozzle_diameter ** 2\n"
-            "        return round(pressure, 2)\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int num;\n"
+            "    scanf(\"%d\", &num);\n\n"
+            "    if (num >= 0) {\n"
+            "        printf(\"Positive\\n\");\n"
+            "    } else if (num > 0) {\n"
+            "        printf(\"Negative\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Zero\\n\")\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def calculate_web_fluid_pressure(nozzle_diameter, fluid_density):\n"
-            "    if nozzle_diameter <= 0:\n"
-            "        return 0.0\n"
-            "    else:\n"
-            "        pressure = (fluid_density * 9.81) / (nozzle_diameter ** 2)\n"
-            "        return round(pressure, 2)\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int num;\n"
+            "    scanf(\"%d\", &num);\n\n"
+            "    if (num > 0) {\n"
+            "        printf(\"Positive\\n\");\n"
+            "    } else if (num < 0) {\n"
+            "        printf(\"Negative\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Zero\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "(2.0, 1000.0)", "expected": "2452.5", "hidden": False},
-            {"input": "(1.5, 850.0)", "expected": "3706.0", "hidden": False},
-            {"input": "(0.0, 500.0)", "expected": "0.0", "hidden": False},
-            {"input": "(0.8, 1200.0)", "expected": "18393.75", "hidden": True}
+            {"input": "15", "expected": "Positive", "hidden": False},
+            {"input": "-8", "expected": "Negative", "hidden": False},
+            {"input": "0", "expected": "Zero", "hidden": False},
+            {"input": "-1", "expected": "Negative", "hidden": True},
+            {"input": "100", "expected": "Positive", "hidden": True}
         ],
-        "function_name": "calculate_web_fluid_pressure"
+        "function_name": "main"
     },
     {
         "id": 2,
-        "title": "Variable Identity Crisis",
+        "title": "The Bigger Winner",
         "difficulty": "Beginner",
         "points": 100,
-        "category": "Data Types",
-        "story": "The flight system HUD is malfunctioning! It receives incoming velocity and elevation telemetry as raw strings from the satellite, causing TypeError crashes when computing trajectory metrics.",
-        "description": "Fix the type conversion and variable scoping bugs in `calculate_suit_trajectory`. Telemetry inputs might arrive as strings, and the calculation must safely convert and format the final output.",
+        "category": "Relational Operators & If-Else",
+        "story": "The arena scoreboard comparator is overwriting values instead of comparing them and printing the wrong winner!",
+        "description": "Compare two integers entered by the user and print Larger: <number>, or Equal if both numbers are equal.",
         "instructions": (
-            "1. In `calculate_suit_trajectory(altitude_str, velocity_str, boost_str)`:\n"
-            "2. Convert `altitude_str` and `velocity_str` from string to float.\n"
-            "3. Convert `boost_str` from string/bool to boolean (e.g. 'true' or True).\n"
-            "4. Calculate `impact_metric = (altitude * 0.4) + (velocity * 1.5) + (50.0 if boost else 0.0)`.\n"
-            "5. Return the formatted string: 'TRAJECTORY: <impact_metric>' with impact_metric rounded to 1 decimal place."
+            "1. Read two integers `a` and `b` using `scanf(\"%d %d\", &a, &b)`.\n"
+            "2. Fix the equality check in `if (a = b)` (`==` instead of `=`).\n"
+            "3. Fix which variable is printed when `a < b` vs when `a > b`.\n"
+            "4. Print `Equal` when both are equal, or `Larger: <value>` otherwise."
         ),
         "hints": [
-            "Strings cannot be directly multiplied with floating point weights without converting via `float()`.",
-            "Check how boolean `boost_str` is handled; string 'True' or boolean True should both trigger the boost bonus.",
-            "Use formatted f-string: `f'TRAJECTORY: {impact_metric:.1f}'`."
+            "In C, `a = b` assigns `b` to `a`. Use `a == b` to compare them.",
+            "When `a < b` is true, `b` is the larger number, so print `b`.",
+            "In the `else` branch (`a > b`), print `a` as the larger number."
         ],
         "starter_code": (
-            "# Flight System HUD Trajectory Engine\n"
-            "# BUG ALERT: Incompatible type concatenation and incorrect scoping\n\n"
-            "def calculate_suit_trajectory(altitude_str, velocity_str, boost_str):\n"
-            "    # Telemetry comes in as raw strings\n"
-            "    altitude = altitude_str\n"
-            "    velocity = velocity_str\n"
-            "    \n"
-            "    # Bug: Adding string and float causes TypeError\n"
-            "    boost = True if boost_str == 'True' or boost_str is True else False\n"
-            "    impact_metric = (altitude * 0.4) + (velocity * 1.5) + (50.0 if boost else 0.0)\n"
-            "    \n"
-            "    # Bug: String + float concatenation\n"
-            "    return 'TRAJECTORY: ' + impact_metric\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int a, b;\n"
+            "    scanf(\"%d %d\", &a, &b);\n\n"
+            "    if (a = b) {\n"
+            "        printf(\"Equal\\n\");\n"
+            "    } else if (a < b) {\n"
+            "        printf(\"Larger: %d\\n\", a);\n"
+            "    } else {\n"
+            "        printf(\"Larger: %d\\n\", b);\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def calculate_suit_trajectory(altitude_str, velocity_str, boost_str):\n"
-            "    altitude = float(altitude_str)\n"
-            "    velocity = float(velocity_str)\n"
-            "    boost = True if str(boost_str).lower() == 'true' or boost_str is True else False\n"
-            "    impact_metric = (altitude * 0.4) + (velocity * 1.5) + (50.0 if boost else 0.0)\n"
-            "    return f'TRAJECTORY: {impact_metric:.1f}'\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int a, b;\n"
+            "    scanf(\"%d %d\", &a, &b);\n\n"
+            "    if (a == b) {\n"
+            "        printf(\"Equal\\n\");\n"
+            "    } else if (a < b) {\n"
+            "        printf(\"Larger: %d\\n\", b);\n"
+            "    } else {\n"
+            "        printf(\"Larger: %d\\n\", a);\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "('100.0', '40.0', 'True')", "expected": "'TRAJECTORY: 150.0'", "hidden": False},
-            {"input": "('250.5', '10.2', 'False')", "expected": "'TRAJECTORY: 115.5'", "hidden": False},
-            {"input": "('0.0', '0.0', 'true')", "expected": "'TRAJECTORY: 50.0'", "hidden": False},
-            {"input": "('500.0', '80.0', True)", "expected": "'TRAJECTORY: 370.0'", "hidden": True}
+            {"input": "10 20", "expected": "Larger: 20", "hidden": False},
+            {"input": "45 12", "expected": "Larger: 45", "hidden": False},
+            {"input": "7 7", "expected": "Equal", "hidden": False},
+            {"input": "-5 -2", "expected": "Larger: -2", "hidden": True},
+            {"input": "100 100", "expected": "Equal", "hidden": True}
         ],
-        "function_name": "calculate_suit_trajectory"
+        "function_name": "main"
     },
     {
         "id": 3,
-        "title": "The Infinite Web Loop",
+        "title": "Leap Year Check",
         "difficulty": "Beginner",
         "points": 100,
-        "category": "Loops & Conditionals",
-        "story": "Miles Morales is monitoring bio-electric venom strike surges across Queens power substations. The monitoring loop hangs in an infinite loop and misclassifies danger zones!",
-        "description": "Fix the loop condition and logic in `detect_danger_zones(readings, threshold)`. The function should iterate through readings, ignore negative anomalies, and return indices of substations exceeding the threshold.",
+        "category": "Conditionals & Logical Operators",
+        "story": "The calendar synchronization unit misidentifies century years and fails to read input safely. Patch the leap year logic!",
+        "description": "Determine whether a given year is a leap year and print Leap Year or Not a Leap Year.",
         "instructions": (
-            "1. Iterate through the `readings` list.\n"
-            "2. If a reading is negative (sensor glitch), skip it (do not count or include).\n"
-            "3. If a reading strictly exceeds `threshold`, add its index (0-based) to the alert list.\n"
-            "4. Return the list of dangerous substation indices."
+            "1. Fix `scanf(\"%d\", year);` by passing the address `&year`.\n"
+            "2. Fix the leap year rule: a year is a leap year if `(year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)`.\n"
+            "3. Fix the missing semicolon on the `Not a Leap Year` print statement.\n"
+            "4. Print `Leap Year` or `Not a Leap Year`."
         ),
         "hints": [
-            "Be careful with while loop index increments to avoid infinite looping.",
-            "Prefer a `for index, val in enumerate(readings):` loop for clean iteration.",
-            "Only add index when `val > threshold`, and skip `val < 0`."
+            "`scanf(\"%d\", &year)` requires the `&` address-of operator before `year`.",
+            "A year divisible by 4 is a leap year only if it is NOT divisible by 100 (`year % 100 != 0`), unless it is divisible by 400.",
+            "Check the `else` block for a missing semicolon `;`."
         ],
         "starter_code": (
-            "# Queens Power Grid Venom Charge Monitor\n"
-            "# BUG ALERT: Loop variable never increments properly and condition is reversed\n\n"
-            "def detect_danger_zones(readings, threshold):\n"
-            "    danger_indices = []\n"
-            "    i = 0\n"
-            "    while i < len(readings):\n"
-            "        val = readings[i]\n"
-            "        if val < 0:\n"
-            "            # Bug: Forgot to increment i before skipping, causing infinite loop!\n"
-            "            continue\n"
-            "        if val <= threshold: # Bug: Should be strictly greater than threshold\n"
-            "            danger_indices.append(i)\n"
-            "        i += 1\n"
-            "    return danger_indices\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int year;\n"
+            "    scanf(\"%d\", year);\n\n"
+            "    if ((year % 4 == 0 && year % 100 == 0) || year % 400 == 0) {\n"
+            "        printf(\"Leap Year\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Not a Leap Year\\n\")\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def detect_danger_zones(readings, threshold):\n"
-            "    danger_indices = []\n"
-            "    for i, val in enumerate(readings):\n"
-            "        if val < 0:\n"
-            "            continue\n"
-            "        if val > threshold:\n"
-            "            danger_indices.append(i)\n"
-            "    return danger_indices\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int year;\n"
+            "    scanf(\"%d\", &year);\n\n"
+            "    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {\n"
+            "        printf(\"Leap Year\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Not a Leap Year\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "([45, 120, -5, 88, 150, 60], 100)", "expected": "[1, 4]", "hidden": False},
-            {"input": "([10, 20, 30], 50)", "expected": "[]", "hidden": False},
-            {"input": "([-10, -20, 95, 105], 90)", "expected": "[2, 3]", "hidden": False},
-            {"input": "([200, -1, 300, 100, 500], 150)", "expected": "[0, 2, 4]", "hidden": True}
+            {"input": "2024", "expected": "Leap Year", "hidden": False},
+            {"input": "2023", "expected": "Not a Leap Year", "hidden": False},
+            {"input": "2000", "expected": "Leap Year", "hidden": False},
+            {"input": "1900", "expected": "Not a Leap Year", "hidden": False},
+            {"input": "2020", "expected": "Leap Year", "hidden": True},
+            {"input": "2100", "expected": "Not a Leap Year", "hidden": True}
         ],
-        "function_name": "detect_danger_zones"
+        "function_name": "main"
     },
     {
         "id": 4,
-        "title": "The Scrambled Message",
+        "title": "The Sum Mission",
         "difficulty": "Beginner",
         "points": 100,
-        "category": "Strings",
-        "story": "An encrypted signal scanner has intercepted distress beacons. The beacon strings have garbled noise characters, mixed case, and reverse encoding. Decode the true beacon callsign!",
-        "description": "Implement the decoding pipeline in `decode_signal_beacon(raw_signal)`. The function must remove non-alphanumeric noise, convert to uppercase, and check if the core code is a palindrome security key.",
+        "category": "For Loop & Arithmetic Operators",
+        "story": "The accumulator subroutine produces garbage totals and skips the final term N. Repair the loop and sum variable!",
+        "description": "Read a positive integer N, calculate the sum of natural numbers from 1 to N, and print Sum: <total>.",
         "instructions": (
-            "1. Remove all characters that are not alphanumeric (keep letters and digits only).\n"
-            "2. Convert all letters to uppercase.\n"
-            "3. If the resulting cleaned string is a palindrome (reads identical forwards and backwards) and has length >= 3, return `f'VERIFIED:{cleaned}'`.\n"
-            "4. Otherwise, return `f'STANDARD:{cleaned[::-1]}'` (the reverse of the cleaned string)."
+            "1. Read integer `n` using `scanf(\"%d\", &n)`.\n"
+            "2. Initialize `sum` to `0` before the loop.\n"
+            "3. Ensure the `for` loop runs from `1` through `n` inclusive (`i <= n`).\n"
+            "4. Add `i` (not `1`) to `sum` on each iteration and print `Sum: <sum>`."
         ),
         "hints": [
-            "Use `char.isalnum()` to filter valid characters.",
-            "To reverse a string in Python, use slicing syntax `s[::-1]`.",
-            "Compare `cleaned == cleaned[::-1]` and `len(cleaned) >= 3` for verification."
+            "Uninitialized local variables in C contain garbage values. Set `int sum = 0;`.",
+            "To include `n` in the sum, the loop condition must be `i <= n` instead of `i < n`.",
+            "Inside the loop, add the loop counter `i` (`sum = sum + i;`), not `1`."
         ],
         "starter_code": (
-            "# Earth-65 Inter-dimensional Beacon Decoder\n"
-            "# BUG ALERT: Broken slicing, case sensitivity issues, and incorrect filtering\n\n"
-            "def decode_signal_beacon(raw_signal):\n"
-            "    # Bug: Replaces only specific punctuation instead of all non-alphanumerics\n"
-            "    cleaned = raw_signal.replace('#', '').replace('$', '')\n"
-            "    \n"
-            "    # Bug: Forgets uppercase transformation\n"
-            "    # Bug: Slice index off-by-one for palindrome test\n"
-            "    is_palindrome = cleaned == cleaned[0:len(cleaned)]\n"
-            "    \n"
-            "    if is_palindrome and len(cleaned) >= 3:\n"
-            "        return 'VERIFIED:' + cleaned\n"
-            "    else:\n"
-            "        # Bug: Doesn't reverse string properly\n"
-            "        return 'STANDARD:' + cleaned\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int sum;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    for (int i = 1; i < n; i++) {\n"
+            "        sum = sum + 1;\n"
+            "    }\n\n"
+            "    printf(\"Sum: %d\\n\", sum);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def decode_signal_beacon(raw_signal):\n"
-            "    cleaned = ''.join(c.upper() for c in raw_signal if c.isalnum())\n"
-            "    is_palindrome = cleaned == cleaned[::-1] and len(cleaned) >= 3\n"
-            "    if is_palindrome:\n"
-            "        return f'VERIFIED:{cleaned}'\n"
-            "    else:\n"
-            "        return f'STANDARD:{cleaned[::-1]}'\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int sum = 0;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    for (int i = 1; i <= n; i++) {\n"
+            "        sum = sum + i;\n"
+            "    }\n\n"
+            "    printf(\"Sum: %d\\n\", sum);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "('R#a!d$a%r')", "expected": "'VERIFIED:RADAR'", "hidden": False},
-            {"input": "('PyRank-2026!')", "expected": "'STANDARD:6202KNARYP'", "hidden": False},
-            {"input": "('A1-b-1a')", "expected": "'VERIFIED:A1B1A'", "hidden": False},
-            {"input": "('!k@a#y$a%k^')", "expected": "'VERIFIED:KAYAK'", "hidden": True}
+            {"input": "5", "expected": "Sum: 15", "hidden": False},
+            {"input": "10", "expected": "Sum: 55", "hidden": False},
+            {"input": "1", "expected": "Sum: 1", "hidden": False},
+            {"input": "100", "expected": "Sum: 5050", "hidden": True},
+            {"input": "3", "expected": "Sum: 6", "hidden": True}
         ],
-        "function_name": "decode_signal_beacon"
+        "function_name": "main"
     },
     {
         "id": 5,
-        "title": "The Logic Trap",
-        "difficulty": "Intermediate",
-        "points": 200,
-        "category": "Logic & Algorithms",
-        "story": "Electro has destabilized the Manhattan power grid harmonic frequencies. The system needs to identify the 'Harmonic Primes' - prime harmonic frequencies within a power band - to short-circuit Electro's generator.",
-        "description": "Fix the prime identification and prime range generator logic in `find_harmonic_primes(start, end)`. The existing code misidentifies 0, 1, and composite numbers as primes, and misses the boundary conditions.",
+        "title": "Factorial Failure",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "Loops & Multiplication",
+        "story": "The combinatorics engine always outputs zero or adds instead of multiplying! Fix the factorial computation loop.",
+        "description": "Read a non-negative integer N, calculate its factorial, and print Factorial: <value>.",
         "instructions": (
-            "1. Given `start` and `end` integers (inclusive):\n"
-            "2. Identify all prime numbers in the range `[max(2, start), end]`.\n"
-            "3. Remember: 0 and 1 are NEVER prime numbers.\n"
-            "4. 2 is prime. Any even number > 2 is not prime.\n"
-            "5. Return a sorted list of all prime integers in that range. If start > end, return `[]`."
+            "1. Read non-negative integer `n`.\n"
+            "2. Initialize `fact` to `1` (so `0! = 1` and multiplication does not stay at `0`).\n"
+            "3. Loop from `1` to `n` inclusive (`i <= n`).\n"
+            "4. Multiply `fact = fact * i;` instead of adding, then print `Factorial: <fact>`."
         ),
         "hints": [
-            "Check the loop limit in prime checking: test divisors up to `int(n ** 0.5) + 1`.",
-            "Make sure 1 and negatives are handled: primes must be integers strictly greater than 1.",
-            "Make sure the range includes `end`: `range(start, end + 1)`."
+            "Start `long long fact = 1;` because multiplying by `0` always gives `0` (and `0! = 1`).",
+            "Use `i <= n` in the `for` loop so `n` itself is multiplied.",
+            "Replace `fact + i` with `fact * i`."
         ],
         "starter_code": (
-            "# Network Grid Frequency Filter\n"
-            "# BUG ALERT: Flawed primality testing logic and range omission\n\n"
-            "def is_prime(n):\n"
-            "    # Bug: Considers 1 and negative numbers as prime\n"
-            "    if n <= 0:\n"
-            "        return False\n"
-            "    if n == 1:\n"
-            "        return True  # ERROR: 1 is NOT prime!\n"
-            "    for i in range(2, n): # Inefficient and logic error\n"
-            "        if n % i == 0:\n"
-            "            return False\n"
-            "    return True\n\n"
-            "def find_harmonic_primes(start, end):\n"
-            "    primes = []\n"
-            "    # Bug: range(start, end) excludes end!\n"
-            "    for num in range(start, end):\n"
-            "        if is_prime(num):\n"
-            "            primes.append(num)\n"
-            "    return primes\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    long long fact = 0;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    for (int i = 1; i < n; i++) {\n"
+            "        fact = fact + i;\n"
+            "    }\n\n"
+            "    printf(\"Factorial: %lld\\n\", fact);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def is_prime(n):\n"
-            "    if n < 2:\n"
-            "        return False\n"
-            "    if n == 2:\n"
-            "        return True\n"
-            "    if n % 2 == 0:\n"
-            "        return False\n"
-            "    for i in range(3, int(n**0.5) + 1, 2):\n"
-            "        if n % i == 0:\n"
-            "            return False\n"
-            "    return True\n\n"
-            "def find_harmonic_primes(start, end):\n"
-            "    if start > end:\n"
-            "        return []\n"
-            "    primes = []\n"
-            "    for num in range(start, end + 1):\n"
-            "        if is_prime(num):\n"
-            "            primes.append(num)\n"
-            "    return primes\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    long long fact = 1;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    for (int i = 1; i <= n; i++) {\n"
+            "        fact = fact * i;\n"
+            "    }\n\n"
+            "    printf(\"Factorial: %lld\\n\", fact);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "(1, 10)", "expected": "[2, 3, 5, 7]", "hidden": False},
-            {"input": "(10, 20)", "expected": "[11, 13, 17, 19]", "hidden": False},
-            {"input": "(24, 28)", "expected": "[]", "hidden": False},
-            {"input": "(50, 70)", "expected": "[53, 59, 61, 67]", "hidden": True}
+            {"input": "5", "expected": "Factorial: 120", "hidden": False},
+            {"input": "4", "expected": "Factorial: 24", "hidden": False},
+            {"input": "0", "expected": "Factorial: 1", "hidden": False},
+            {"input": "1", "expected": "Factorial: 1", "hidden": True},
+            {"input": "6", "expected": "Factorial: 720", "hidden": True}
         ],
-        "function_name": "find_harmonic_primes"
+        "function_name": "main"
     },
     {
         "id": 6,
-        "title": "The Lost Web Database",
-        "difficulty": "Intermediate",
-        "points": 200,
-        "category": "Collections",
-        "story": "The Daily Bugle database has been hacked by the Green Goblin! The villain incident inventory report is throwing KeyError exceptions and mutating dictionary keys during iteration.",
-        "description": "Fix `aggregate_villain_threats(incidents)`. The function receives a list of incident dicts and must safely aggregate total threat levels per villain, filter villains whose threat exceeds a critical score, and sort them descending by threat.",
+        "title": "Digit Sum Puzzle",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "While Loop, Modulus & Division",
+        "story": "The checksum verifier mixes up quotient and remainder operators when summing digits. Fix the while loop!",
+        "description": "Read a positive integer, calculate the sum of all its digits, and print Digit Sum: <sum>.",
         "instructions": (
-            "1. Each incident in `incidents` is a dict with keys: `'villain'` (str), `'threat'` (int), and optionally `'district'` (str).\n"
-            "2. Aggregate total threat per villain (sum of all their incident threat scores).\n"
-            "3. If a record is missing the `'threat'` key, default its threat value to 0 instead of crashing.\n"
-            "4. Return a sorted list of tuples `(villain, total_threat)` ordered from highest threat to lowest. If threats are equal, sort alphabetically by villain name."
+            "1. Read a positive integer `n`.\n"
+            "2. Initialize `sum` to `0`.\n"
+            "3. Inside `while (n > 0)`, extract the last digit using `n % 10` and remove it using `n = n / 10`.\n"
+            "4. Print `Digit Sum: <sum>`."
         ),
         "hints": [
-            "Use `incident.get('threat', 0)` to avoid `KeyError` when threat key is missing.",
-            "Use `collections.defaultdict(int)` or standard dictionary `.get(v, 0)` for summing.",
-            "To sort by threat descending then name ascending: `sorted(threat_map.items(), key=lambda x: (-x[1], x[0]))`."
+            "Initialize `int sum = 0;` instead of `1`.",
+            "The last digit of `n` is obtained with the modulus operator `n % 10` (not `n / 10`).",
+            "To drop the last digit from `n`, use integer division `n = n / 10;` (not `n % 10`)."
         ],
         "starter_code": (
-            "# Daily Bugle Criminal Threat Indexer\n"
-            "# BUG ALERT: KeyError on missing fields, mutating dict during loop, bad sorting\n\n"
-            "def aggregate_villain_threats(incidents):\n"
-            "    summary = {}\n"
-            "    for record in incidents:\n"
-            "        name = record['villain']\n"
-            "        # Bug: Direct access throws KeyError if 'threat' is missing\n"
-            "        threat = record['threat']\n"
-            "        summary[name] = summary[name] + threat  # Bug: KeyError on initial encounter!\n"
-            "        \n"
-            "    # Bug: Sorted only ascending and without tuple representation\n"
-            "    return sorted(summary.items())\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int sum = 1;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    while (n > 0) {\n"
+            "        int digit = n / 10;\n"
+            "        sum += digit;\n"
+            "        n = n % 10;\n"
+            "    }\n\n"
+            "    printf(\"Digit Sum: %d\\n\", sum);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def aggregate_villain_threats(incidents):\n"
-            "    summary = {}\n"
-            "    for record in incidents:\n"
-            "        name = record.get('villain', 'Unknown')\n"
-            "        threat = record.get('threat', 0)\n"
-            "        summary[name] = summary.get(name, 0) + threat\n"
-            "    # Sort descending by threat (-x[1]), then ascending by name (x[0])\n"
-            "    return sorted(summary.items(), key=lambda x: (-x[1], x[0]))\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int sum = 0;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    while (n > 0) {\n"
+            "        int digit = n % 10;\n"
+            "        sum += digit;\n"
+            "        n = n / 10;\n"
+            "    }\n\n"
+            "    printf(\"Digit Sum: %d\\n\", sum);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {
-                "input": "([{'villain': 'Doc Ock', 'threat': 80}, {'villain': 'Venom', 'threat': 95}, {'villain': 'Doc Ock', 'threat': 40}],)",
-                "expected": "[('Doc Ock', 120), ('Venom', 95)]",
-                "hidden": False
-            },
-            {
-                "input": "([{'villain': 'Rhino', 'threat': 50}, {'villain': 'Vulture'}, {'villain': 'Rhino', 'threat': 25}],)",
-                "expected": "[('Rhino', 75), ('Vulture', 0)]",
-                "hidden": False
-            },
-            {
-                "input": "([{'villain': 'Green Goblin', 'threat': 100}, {'villain': 'Carnage', 'threat': 100}],)",
-                "expected": "[('Carnage', 100), ('Green Goblin', 100)]",
-                "hidden": False
-            },
-            {
-                "input": "([],)",
-                "expected": "[]",
-                "hidden": True
-            }
+            {"input": "123", "expected": "Digit Sum: 6", "hidden": False},
+            {"input": "4567", "expected": "Digit Sum: 22", "hidden": False},
+            {"input": "9", "expected": "Digit Sum: 9", "hidden": False},
+            {"input": "1005", "expected": "Digit Sum: 6", "hidden": True},
+            {"input": "999", "expected": "Digit Sum: 27", "hidden": True}
         ],
-        "function_name": "aggregate_villain_threats"
+        "function_name": "main"
     },
     {
         "id": 7,
-        "title": "The Function Failure",
-        "difficulty": "Intermediate",
-        "points": 200,
-        "category": "Recursion",
-        "story": "The network portal generator needs to compute the dimensional warp decay sequence. The recursive calculation triggers RecursionError (Maximum recursion depth exceeded) and fails to memoize branches!",
-        "description": "Fix the recursive algorithm `calculate_warp_energy(dimension_level, memo=None)`. Implement correct base cases and dictionary memoization to prevent stack overflow and exponential slowdown.",
+        "title": "Reverse the Code",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "While Loop, Modulus & Division",
+        "story": "The numeric cipher inverter never enters its loop and fails to shift digits properly. Restore the number reversal algorithm!",
+        "description": "Read a positive integer, reverse its digits, and print Reverse: <reversed>.",
         "instructions": (
-            "1. Given `dimension_level` (an integer >= 0):\n"
-            "2. If `dimension_level == 0`, energy is 1.\n"
-            "3. If `dimension_level == 1`, energy is 2.\n"
-            "4. For `n >= 2`, `energy(n) = energy(n - 1) + 2 * energy(n - 2)`.\n"
-            "5. If `dimension_level < 0`, return 0.\n"
-            "6. Must support large values (e.g. n = 35) without exceeding recursion depth or timing out. Use memoization!"
+            "1. Read a positive integer `n`.\n"
+            "2. Fix the loop condition so it runs `while (n > 0)`.\n"
+            "3. Shift previous digits left when building `rev`: `rev = rev * 10 + digit;`.\n"
+            "4. Reduce `n` with `n = n / 10;` and print `Reverse: <rev>`."
         ),
         "hints": [
-            "Always initialize default mutable arguments with `None`: `def calculate_warp_energy(n, memo=None): if memo is None: memo = {}`.",
-            "Verify base cases: `if n < 0: return 0`, `if n == 0: return 1`, `if n == 1: return 2`.",
-            "Store computed results in `memo[n]` before returning!"
+            "For positive integers, the loop should run `while (n > 0)`, not `while (n < 0)`.",
+            "To append a digit to `rev`, multiply `rev` by `10` first: `rev = rev * 10 + digit;`.",
+            "Divide `n` by `10` (`n = n / 10;`) instead of subtracting `10`."
         ],
         "starter_code": (
-            "# Nueva York 2099 Dimensional Portal Engine\n"
-            "# BUG ALERT: Missing base case causing RecursionError and mutable default argument bug\n\n"
-            "def calculate_warp_energy(dimension_level, memo={}):\n"
-            "    # Bug: Mutable default dictionary leaks across invocations\n"
-            "    # Bug: Missing base case for n < 0 causes infinite recursion on negative inputs!\n"
-            "    if dimension_level == 0:\n"
-            "        return 1\n"
-            "    # Bug: Forgot base case for dimension_level == 1!\n"
-            "    \n"
-            "    result = calculate_warp_energy(dimension_level - 1, memo) + 2 * calculate_warp_energy(dimension_level - 2, memo)\n"
-            "    return result\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int rev = 0;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    while (n < 0) {\n"
+            "        int digit = n % 10;\n"
+            "        rev = rev + digit;\n"
+            "        n = n - 10;\n"
+            "    }\n\n"
+            "    printf(\"Reverse: %d\\n\", rev);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def calculate_warp_energy(dimension_level, memo=None):\n"
-            "    if memo is None:\n"
-            "        memo = {}\n"
-            "    if dimension_level < 0:\n"
-            "        return 0\n"
-            "    if dimension_level == 0:\n"
-            "        return 1\n"
-            "    if dimension_level == 1:\n"
-            "        return 2\n"
-            "    if dimension_level in memo:\n"
-            "        return memo[dimension_level]\n"
-            "    memo[dimension_level] = calculate_warp_energy(dimension_level - 1, memo) + 2 * calculate_warp_energy(dimension_level - 2, memo)\n"
-            "    return memo[dimension_level]\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int n;\n"
+            "    int rev = 0;\n"
+            "    scanf(\"%d\", &n);\n\n"
+            "    while (n > 0) {\n"
+            "        int digit = n % 10;\n"
+            "        rev = rev * 10 + digit;\n"
+            "        n = n / 10;\n"
+            "    }\n\n"
+            "    printf(\"Reverse: %d\\n\", rev);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {"input": "(0,)", "expected": "1", "hidden": False},
-            {"input": "(1,)", "expected": "2", "hidden": False},
-            {"input": "(4,)", "expected": "16", "hidden": False},
-            {"input": "(10,)", "expected": "1024", "hidden": False},
-            {"input": "(30,)", "expected": "1073741824", "hidden": True}
+            {"input": "1234", "expected": "Reverse: 4321", "hidden": False},
+            {"input": "567", "expected": "Reverse: 765", "hidden": False},
+            {"input": "120", "expected": "Reverse: 21", "hidden": False},
+            {"input": "900", "expected": "Reverse: 9", "hidden": True},
+            {"input": "81", "expected": "Reverse: 18", "hidden": True}
         ],
-        "function_name": "calculate_warp_energy"
+        "function_name": "main"
     },
     {
         "id": 8,
-        "title": "The Missing Mission File",
-        "difficulty": "Intermediate",
-        "points": 200,
-        "category": "File & Data Stream Handling",
-        "story": "A corrupted log dump from the Prowler's stolen stealth rig contains secret weapon frequencies in formatted log strings. We need a robust parser that parses the data stream without file descriptor leaks or formatting crashes.",
-        "description": "Fix the simulated file stream processor `parse_stealth_log_stream(raw_log_lines)`. It parses lines of formatted security logs, cleans whitespace, ignores comment lines starting with `#`, extracts valid JSON or key-value frequency pairs, and calculates the average weapon frequency.",
+        "title": "Vowel Hunter",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "Characters & If-Else / Switch",
+        "story": "The character scanner reads letters with the wrong specifier and rejects uppercase vowels!",
+        "description": "Read an English alphabet character, check whether it is a vowel or consonant, and print Vowel or Consonant.",
         "instructions": (
-            "1. Given a list of log line strings `raw_log_lines`:\n"
-            "2. Strip whitespace from each line.\n"
-            "3. Ignore empty lines and lines starting with `#`.\n"
-            "4. Each valid line is formatted as `'TAG: <channel_name>, FREQ: <frequency_mhz>'`.\n"
-            "5. Extract the frequency as a float. If a line is malformed or frequency cannot be parsed as a float, ignore that line.\n"
-            "6. Return a dict with: `'valid_count'` (int) and `'avg_frequency'` (float rounded to 2 decimal places). If no valid lines, return `{'valid_count': 0, 'avg_frequency': 0.0}`."
+            "1. Fix `scanf(\"%d\", &ch);` to read a character using `scanf(\" %c\", &ch);`.\n"
+            "2. Use logical OR (`||`) instead of logical AND (`&&`) when matching vowels.\n"
+            "3. Include both lowercase (`a, e, i, o, u`) and uppercase (`A, E, I, O, U`) vowels.\n"
+            "4. Print `Vowel` or `Consonant`."
         ),
         "hints": [
-            "Use `.strip()` on each line first.",
-            "Use `try...except ValueError` when parsing numeric values to gracefully skip corrupted lines.",
-            "Split by comma or use string search to find `'FREQ:'`."
+            "Use `%c` (with a leading space `\" %c\"` to skip whitespace) when reading into a `char` variable.",
+            "A character matches any vowel using `||` (logical OR), not `&&` (logical AND).",
+            "Remember to check uppercase vowels `'A'`, `'E'`, `'I'`, `'O'`, `'U'` as well as lowercase."
         ],
         "starter_code": (
-            "# Prowler Stealth Gear Audio Stream Parser\n"
-            "# BUG ALERT: Unhandled exceptions on malformed lines, comment parsing bug\n\n"
-            "def parse_stealth_log_stream(raw_log_lines):\n"
-            "    total_freq = 0\n"
-            "    count = 0\n"
-            "    for line in raw_log_lines:\n"
-            "        # Bug: Does not strip before checking startswith\n"
-            "        if line.startswith('#'):\n"
-            "            continue\n"
-            "        # Bug: Crashes with IndexError on lines without comma or FREQ\n"
-            "        parts = line.split(',')\n"
-            "        freq_part = parts[1]\n"
-            "        val = float(freq_part.replace('FREQ:', ''))\n"
-            "        total_freq += val\n"
-            "        count += 1\n"
-            "        \n"
-            "    # Bug: Division by zero when count == 0\n"
-            "    return {'valid_count': count, 'avg_frequency': round(total_freq / count, 2)}\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    char ch;\n"
+            "    scanf(\"%d\", &ch);\n\n"
+            "    if (ch == 'a' && ch == 'e' && ch == 'i' && ch == 'o' && ch == 'u') {\n"
+            "        printf(\"Vowel\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Consonant\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def parse_stealth_log_stream(raw_log_lines):\n"
-            "    total_freq = 0.0\n"
-            "    count = 0\n"
-            "    for line in raw_log_lines:\n"
-            "        cleaned = line.strip()\n"
-            "        if not cleaned or cleaned.startswith('#'):\n"
-            "            continue\n"
-            "        if 'FREQ:' not in cleaned:\n"
-            "            continue\n"
-            "        try:\n"
-            "            freq_str = cleaned.split('FREQ:')[1].strip()\n"
-            "            freq_val = float(freq_str.split(',')[0].strip())\n"
-            "            total_freq += freq_val\n"
-            "            count += 1\n"
-            "        except (IndexError, ValueError):\n"
-            "            continue\n"
-            "    if count == 0:\n"
-            "        return {'valid_count': 0, 'avg_frequency': 0.0}\n"
-            "    return {'valid_count': count, 'avg_frequency': round(total_freq / count, 2)}\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    char ch;\n"
+            "    scanf(\" %c\", &ch);\n\n"
+            "    if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||\n"
+            "        ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {\n"
+            "        printf(\"Vowel\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Consonant\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {
-                "input": "( ['# Calibration Log', 'TAG: Alpha, FREQ: 142.5', '  # Note', 'TAG: Beta, FREQ: 157.5'], )",
-                "expected": "{'valid_count': 2, 'avg_frequency': 150.0}",
-                "hidden": False
-            },
-            {
-                "input": "( ['# All comments', '   # another comment   '], )",
-                "expected": "{'valid_count': 0, 'avg_frequency': 0.0}",
-                "hidden": False
-            },
-            {
-                "input": "( ['TAG: Broken line without freq', 'TAG: Gamma, FREQ: corrupted_freq', 'TAG: Delta, FREQ: 300.0'], )",
-                "expected": "{'valid_count': 1, 'avg_frequency': 300.0}",
-                "hidden": False
-            },
-            {
-                "input": "( ['TAG: X, FREQ: 100.25', 'TAG: Y, FREQ: 200.75', 'TAG: Z, FREQ: 300.5'], )",
-                "expected": "{'valid_count': 3, 'avg_frequency': 200.5}",
-                "hidden": True
-            }
+            {"input": "a", "expected": "Vowel", "hidden": False},
+            {"input": "E", "expected": "Vowel", "hidden": False},
+            {"input": "b", "expected": "Consonant", "hidden": False},
+            {"input": "u", "expected": "Vowel", "hidden": True},
+            {"input": "Z", "expected": "Consonant", "hidden": True}
         ],
-        "function_name": "parse_stealth_log_stream"
+        "function_name": "main"
     },
     {
         "id": 9,
-        "title": "The Multi-Bug Outbreak",
-        "difficulty": "Hard",
-        "points": 300,
-        "category": "System Architecture",
-        "story": "The Web-Shooter Rapid-Fabrication Nanite Engine has multiple cascading failures across memory allocation, cartridge reloading queue prioritization, and edge-case fluid pressure calculation.",
-        "description": "Debug `manage_nanite_web_queue(requests, max_capacity)`. The function manages an incoming queue of cartridge reload requests, validates each request against inventory limits, sorts by priority (URGENT > NORMAL > LOW), and produces an approved batch without exceeding `max_capacity`.",
+        "title": "Array Minimum Hunt",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "One-Dimensional Arrays & Loops",
+        "story": "The telemetry sensor array reports zero as the minimum and misses the last element in the array!",
+        "description": "Read five integers into an array, find the smallest number among them, and print Smallest: <min>.",
         "instructions": (
-            "1. Given `requests` (list of dicts with `'id'`, `'priority'`, `'fluid_units'`) and `max_capacity` (int):\n"
-            "2. Prioritize requests: `'URGENT'` has highest priority (value 3), `'NORMAL'` is 2, `'LOW'` is 1. Invalid or missing priority defaults to 0.\n"
-            "3. If priority is tied, maintain original arrival order (stable sort).\n"
-            "4. Filter out any request where `fluid_units <= 0` or missing.\n"
-            "5. Greedily approve requests from highest priority to lowest as long as `current_total + fluid_units <= max_capacity`.\n"
-            "6. Return dict with: `'approved_ids'` (list of request IDs in order of approval), `'total_fluid_used'` (int), and `'rejected_count'` (number of requests not approved)."
+            "1. Read 5 integers into `int arr[5]`.\n"
+            "2. Initialize `min` to `arr[0]` instead of `0`.\n"
+            "3. Check all 5 elements (`i < 5`), not just `i < 4`.\n"
+            "4. Update `min` when `arr[i] < min` (not `>`) and print `Smallest: <min>`."
         ),
         "hints": [
-            "Multiple bugs exist: priority weighting dictionary has typos, sorting is unstable, and negative fluid units are mistakenly counted.",
-            "Define priority map: `{'URGENT': 3, 'NORMAL': 2, 'LOW': 1}`.",
-            "Sort with stable Python `sorted()` using `key=lambda req: priority_map.get(req.get('priority'), 0), reverse=True`."
+            "Initializing `min = 0` fails when all array elements are positive! Start with `int min = arr[0];`.",
+            "Loop with `i < 5` so the 5th element (`arr[4]`) is also checked.",
+            "To find the smallest value, compare `if (arr[i] < min)` instead of `>`."
         ],
         "starter_code": (
-            "# Nanite Fabrication Pipeline\n"
-            "# MULTI-BUG ALERT: 4 distinct bugs: inverted priority, missing validation, mutable accumulator, bad return\n\n"
-            "def manage_nanite_web_queue(requests, max_capacity):\n"
-            "    # Bug 1: Inverted priority values (makes LOW higher than URGENT!)\n"
-            "    priority_weights = {'URGENT': 1, 'NORMAL': 2, 'LOW': 3}\n"
-            "    \n"
-            "    # Bug 2: Doesn't filter out requests with <= 0 fluid units\n"
-            "    valid_requests = requests\n"
-            "    \n"
-            "    # Bug 3: Inverted sort order\n"
-            "    sorted_requests = sorted(valid_requests, key=lambda r: priority_weights.get(r.get('priority'), 0))\n"
-            "    \n"
-            "    approved_ids = []\n"
-            "    used = 0\n"
-            "    for req in sorted_requests:\n"
-            "        cost = req['fluid_units']\n"
-            "        if used + cost < max_capacity: # Bug 4: Uses '<' instead of '<=', missing exact capacity!\n"
-            "            approved_ids.append(req['id'])\n"
-            "            used += cost\n"
-            "            \n"
-            "    return {\n"
-            "        'approved_ids': approved_ids,\n"
-            "        'total_fluid_used': used,\n"
-            "        'rejected_count': len(requests) - len(approved_ids)\n"
-            "    }\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int arr[5];\n"
+            "    for (int i = 0; i < 5; i++) {\n"
+            "        scanf(\"%d\", &arr[i]);\n"
+            "    }\n\n"
+            "    int min = 0;\n"
+            "    for (int i = 0; i < 4; i++) {\n"
+            "        if (arr[i] > min) {\n"
+            "            min = arr[i];\n"
+            "        }\n"
+            "    }\n\n"
+            "    printf(\"Smallest: %d\\n\", min);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "def manage_nanite_web_queue(requests, max_capacity):\n"
-            "    priority_weights = {'URGENT': 3, 'NORMAL': 2, 'LOW': 1}\n"
-            "    \n"
-            "    # Filter out requests with invalid or non-positive fluid units\n"
-            "    valid_requests = [r for r in requests if r.get('fluid_units', 0) > 0]\n"
-            "    \n"
-            "    # Stable sort by priority descending\n"
-            "    sorted_requests = sorted(valid_requests, key=lambda r: priority_weights.get(r.get('priority'), 0), reverse=True)\n"
-            "    \n"
-            "    approved_ids = []\n"
-            "    used = 0\n"
-            "    for req in sorted_requests:\n"
-            "        cost = req.get('fluid_units', 0)\n"
-            "        if used + cost <= max_capacity:\n"
-            "            approved_ids.append(req['id'])\n"
-            "            used += cost\n"
-            "            \n"
-            "    return {\n"
-            "        'approved_ids': approved_ids,\n"
-            "        'total_fluid_used': used,\n"
-            "        'rejected_count': len(requests) - len(approved_ids)\n"
-            "    }\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int arr[5];\n"
+            "    for (int i = 0; i < 5; i++) {\n"
+            "        scanf(\"%d\", &arr[i]);\n"
+            "    }\n\n"
+            "    int min = arr[0];\n"
+            "    for (int i = 1; i < 5; i++) {\n"
+            "        if (arr[i] < min) {\n"
+            "            min = arr[i];\n"
+            "        }\n"
+            "    }\n\n"
+            "    printf(\"Smallest: %d\\n\", min);\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {
-                "input": "([\n    {'id': 'REQ-1', 'priority': 'LOW', 'fluid_units': 30},\n    {'id': 'REQ-2', 'priority': 'URGENT', 'fluid_units': 50},\n    {'id': 'REQ-3', 'priority': 'NORMAL', 'fluid_units': 40}\n], 100)",
-                "expected": "{'approved_ids': ['REQ-2', 'REQ-3'], 'total_fluid_used': 90, 'rejected_count': 1}",
-                "hidden": False
-            },
-            {
-                "input": "([\n    {'id': 'BAD-1', 'priority': 'URGENT', 'fluid_units': -10},\n    {'id': 'GOOD-1', 'priority': 'NORMAL', 'fluid_units': 25}\n], 50)",
-                "expected": "{'approved_ids': ['GOOD-1'], 'total_fluid_used': 25, 'rejected_count': 1}",
-                "hidden": False
-            },
-            {
-                "input": "([\n    {'id': 'A', 'priority': 'URGENT', 'fluid_units': 50},\n    {'id': 'B', 'priority': 'URGENT', 'fluid_units': 50}\n], 100)",
-                "expected": "{'approved_ids': ['A', 'B'], 'total_fluid_used': 100, 'rejected_count': 0}",
-                "hidden": False
-            },
-            {
-                "input": "([\n    {'id': 'X', 'priority': 'LOW', 'fluid_units': 10},\n    {'id': 'Y', 'priority': 'NORMAL', 'fluid_units': 20},\n    {'id': 'Z', 'priority': 'URGENT', 'fluid_units': 70}\n], 30)",
-                "expected": "{'approved_ids': ['Y', 'X'], 'total_fluid_used': 30, 'rejected_count': 1}",
-                "hidden": True
-            }
+            {"input": "8 3 9 1 5", "expected": "Smallest: 1", "hidden": False},
+            {"input": "10 20 30 40 50", "expected": "Smallest: 10", "hidden": False},
+            {"input": "-2 5 0 7 3", "expected": "Smallest: -2", "hidden": False},
+            {"input": "99 42 15 15 70", "expected": "Smallest: 15", "hidden": True},
+            {"input": "-10 -20 -5 -1 -30", "expected": "Smallest: -30", "hidden": True}
         ],
-        "function_name": "manage_nanite_web_queue"
+        "function_name": "main"
     },
     {
         "id": 10,
-        "title": "Neural Network System Recovery",
-        "difficulty": "Hard",
-        "points": 300,
-        "category": "Boss Battle: Core Matrix",
-        "story": "A CRITICAL VIRUS HAS BEEN INJECTED INTO THE MULTIVERSE QUANTUM MAINFRAME! Dimensional tears are propagating across the network. The system must execute the Full Master Core Recovery Algorithm to purge the corrupted nodes, route quantum power across optimal nodes, and restore the dimensional anchor!",
-        "description": "Recover the Quantum Neural Mesh in `restore_neural_matrix(network_nodes, virus_signatures)`. You must purge infected nodes, traverse the surviving graph using BFS/Dijkstra to determine connectivity from Root ('EARTH-616') to Target ('PORTAL-CORE'), and compute the max resilient bandwidth capacity.",
+        "title": "The Pass or Fail Mission",
+        "difficulty": "Beginner",
+        "points": 100,
+        "category": "Arrays, Loops & If-Else",
+        "story": "The final cadet evaluation system reads out-of-bounds array indices, truncates decimal averages, and fails students scoring exactly 40.00!",
+        "description": "Accept marks for three subjects, calculate their average to two decimal places, and print Average: <avg> followed by Pass if average is at least 40, or Fail otherwise.",
         "instructions": (
-            "1. Given `network_nodes` (dict where keys are node IDs e.g. `'EARTH-616'`, and values are dicts with `'neighbors'` list of tuples `(neighbor_id, bandwidth)` and `'status'` string):\n"
-            "2. Given `virus_signatures` (list of infected node IDs to quarantine and remove immediately).\n"
-            "3. Step 1: Remove all virus-infected nodes from the network. Also purge any connections pointing to or from infected nodes.\n"
-            "4. Step 2: From source `'EARTH-616'`, find if a reachable path exists to destination `'PORTAL-CORE'` using BFS or DFS.\n"
-            "5. Step 3: If reachable, find the path that maximizes the bottleneck bandwidth (the minimum edge bandwidth along the path). If multiple paths have the same bottleneck bandwidth, choose the one with the fewest hops. Return `{'status': 'RESTORED', 'reachable': True, 'bottleneck': max_bottleneck, 'hops': hop_count}`.\n"
-            "6. Step 4: If `'PORTAL-CORE'` is unreachable or `'EARTH-616'` is purged, return `{'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}`."
+            "1. Read 3 integer marks into `int marks[3]`.\n"
+            "2. Fix the summation loop to use 0-based indexing (`for (int i = 0; i < 3; i++)`).\n"
+            "3. Use floating-point division `(float)sum / 3` when calculating `avg`.\n"
+            "4. Check `avg >= 40` (at least 40) for `Pass` and print:\n"
+            "   Average: <avg to 2 decimal places>\n"
+            "   Pass (or Fail)"
         ),
         "hints": [
-            "Clean the adjacency list thoroughly: delete infected nodes, and filter neighbors to exclude infected ones.",
-            "Use a queue or priority queue to explore paths from `'EARTH-616'` to `'PORTAL-CORE'`.",
-            "Keep track of the bottleneck (minimum bandwidth along the path). You want the path with maximum bottleneck, and tiebreak by minimum hops!"
+            "C arrays are 0-indexed: `marks[0]`, `marks[1]`, `marks[2]`. Loop from `i = 0` with `i < 3`.",
+            "Dividing `sum / 3` with two integers drops the fractional part. Use `(float)sum / 3`.",
+            "A student passes if their average is AT LEAST 40, so use `avg >= 40` instead of `avg > 40`."
         ],
         "starter_code": (
-            "# ========================================================\n"
-            "# FINAL BOSS BATTLE: THE SYMBIOTE QUANTUM RECOVERY MATRIX\n"
-            "# Corrupted by Kingpin's Cyber-Symbiote virus\n"
-            "# ========================================================\n\n"
-            "def restore_neural_matrix(network_nodes, virus_signatures):\n"
-            "    # Bug 1: Modifying network_nodes in-place during iteration causes skipped nodes\n"
-            "    for virus in virus_signatures:\n"
-            "        if virus in network_nodes:\n"
-            "            del network_nodes[virus]\n"
-            "            \n"
-            "    # Bug 2: Neighbors still contain pointers to deleted virus nodes!\n"
-            "    # Bug 3: BFS logic doesn't properly track path bottlenecks\n"
-            "    # Bug 4: Doesn't handle disconnected or missing start/end nodes\n"
-            "    \n"
-            "    if 'EARTH-616' not in network_nodes or 'PORTAL-CORE' not in network_nodes:\n"
-            "        return {'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}\n"
-            "        \n"
-            "    from collections import deque\n"
-            "    queue = deque([('EARTH-616', float('inf'), 0)])\n"
-            "    visited = set(['EARTH-616'])\n"
-            "    \n"
-            "    best_bottleneck = 0\n"
-            "    best_hops = float('inf')\n"
-            "    \n"
-            "    # Broken traversal logic...\n"
-            "    return {'status': 'RESTORED', 'reachable': False, 'bottleneck': 0, 'hops': -1}\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int marks[3];\n"
+            "    int sum = 0;\n\n"
+            "    for (int i = 0; i < 3; i++) {\n"
+            "        scanf(\"%d\", &marks[i]);\n"
+            "    }\n\n"
+            "    for (int i = 1; i <= 3; i++) {\n"
+            "        sum += marks[i];\n"
+            "    }\n\n"
+            "    float avg = sum / 3;\n"
+            "    printf(\"Average: %.2f\\n\", avg);\n\n"
+            "    if (avg > 40) {\n"
+            "        printf(\"Pass\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Fail\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "solution_code": (
-            "from collections import deque\n\n"
-            "def restore_neural_matrix(network_nodes, virus_signatures):\n"
-            "    infected = set(virus_signatures)\n"
-            "    if 'EARTH-616' in infected or 'PORTAL-CORE' in infected:\n"
-            "        return {'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}\n"
-            "    if 'EARTH-616' not in network_nodes or 'PORTAL-CORE' not in network_nodes:\n"
-            "        return {'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}\n"
-            "    \n"
-            "    # Clean graph: purge infected nodes and edges to infected nodes\n"
-            "    graph = {}\n"
-            "    for node, data in network_nodes.items():\n"
-            "        if node in infected:\n"
-            "            continue\n"
-            "        clean_neighbors = []\n"
-            "        for nbr, cap in data.get('neighbors', []):\n"
-            "            if nbr not in infected and nbr in network_nodes:\n"
-            "                clean_neighbors.append((nbr, cap))\n"
-            "        graph[node] = clean_neighbors\n"
-            "        \n"
-            "    # Explore paths from EARTH-616 to PORTAL-CORE\n"
-            "    # Queue holds: (current_node, path_bottleneck, hops, visited_nodes_tuple)\n"
-            "    queue = deque([('EARTH-616', float('inf'), 0, ('EARTH-616',))])\n"
-            "    \n"
-            "    best_bottleneck = -1\n"
-            "    min_hops_for_best = float('inf')\n"
-            "    \n"
-            "    while queue:\n"
-            "        curr, bneck, hops, path = queue.popleft()\n"
-            "        if curr == 'PORTAL-CORE':\n"
-            "            if bneck > best_bottleneck:\n"
-            "                best_bottleneck = bneck\n"
-            "                min_hops_for_best = hops\n"
-            "            elif bneck == best_bottleneck:\n"
-            "                if hops < min_hops_for_best:\n"
-            "                    min_hops_for_best = hops\n"
-            "            continue\n"
-            "            \n"
-            "        for nbr, cap in graph.get(curr, []):\n"
-            "            if nbr not in path:\n"
-            "                new_bneck = min(bneck, cap)\n"
-            "                queue.append((nbr, new_bneck, hops + 1, path + (nbr,)))\n"
-            "                \n"
-            "    if best_bottleneck != -1:\n"
-            "        return {\n"
-            "            'status': 'RESTORED',\n"
-            "            'reachable': True,\n"
-            "            'bottleneck': int(best_bottleneck),\n"
-            "            'hops': min_hops_for_best\n"
-            "        }\n"
-            "    else:\n"
-            "        return {\n"
-            "            'status': 'CRITICAL_FAILURE',\n"
-            "            'reachable': False,\n"
-            "            'bottleneck': 0,\n"
-            "            'hops': -1\n"
-            "        }\n"
+            "#include <stdio.h>\n\n"
+            "int main() {\n"
+            "    int marks[3];\n"
+            "    int sum = 0;\n\n"
+            "    for (int i = 0; i < 3; i++) {\n"
+            "        scanf(\"%d\", &marks[i]);\n"
+            "    }\n\n"
+            "    for (int i = 0; i < 3; i++) {\n"
+            "        sum += marks[i];\n"
+            "    }\n\n"
+            "    float avg = (float)sum / 3;\n"
+            "    printf(\"Average: %.2f\\n\", avg);\n\n"
+            "    if (avg >= 40) {\n"
+            "        printf(\"Pass\\n\");\n"
+            "    } else {\n"
+            "        printf(\"Fail\\n\");\n"
+            "    }\n\n"
+            "    return 0;\n"
+            "}\n"
         ),
         "test_cases": [
-            {
-                "input": "({\n    'EARTH-616': {'neighbors': [('NODE-A', 100), ('NODE-B', 50)]},\n    'NODE-A': {'neighbors': [('PORTAL-CORE', 80)]},\n    'NODE-B': {'neighbors': [('PORTAL-CORE', 120)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, ['NODE-B'])",
-                "expected": "{'status': 'RESTORED', 'reachable': True, 'bottleneck': 80, 'hops': 2}",
-                "hidden": False
-            },
-            {
-                "input": "({\n    'EARTH-616': {'neighbors': [('NODE-A', 100)]},\n    'NODE-A': {'neighbors': [('PORTAL-CORE', 100)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, ['NODE-A'])",
-                "expected": "{'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}",
-                "hidden": False
-            },
-            {
-                "input": "({\n    'EARTH-616': {'neighbors': [('HUB-1', 500)]},\n    'HUB-1': {'neighbors': [('HUB-2', 400)]},\n    'HUB-2': {'neighbors': [('PORTAL-CORE', 350)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, [])",
-                "expected": "{'status': 'RESTORED', 'reachable': True, 'bottleneck': 350, 'hops': 3}",
-                "hidden": False
-            },
-            {
-                "input": "({\n    'EARTH-616': {'neighbors': [('DIRECT', 10), ('LONG', 90)]},\n    'DIRECT': {'neighbors': [('PORTAL-CORE', 10)]},\n    'LONG': {'neighbors': [('LONG-2', 80)]},\n    'LONG-2': {'neighbors': [('PORTAL-CORE', 70)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, [])",
-                "expected": "{'status': 'RESTORED', 'reachable': True, 'bottleneck': 70, 'hops': 3}",
-                "hidden": True
-            }
+            {"input": "60 70 80", "expected": "Average: 70.00\nPass", "hidden": False},
+            {"input": "30 40 50", "expected": "Average: 40.00\nPass", "hidden": False},
+            {"input": "20 30 25", "expected": "Average: 25.00\nFail", "hidden": False},
+            {"input": "40 40 39", "expected": "Average: 39.67\nFail", "hidden": True},
+            {"input": "100 95 85", "expected": "Average: 93.33\nPass", "hidden": True}
         ],
-        "function_name": "restore_neural_matrix"
+        "function_name": "main"
     }
 ]

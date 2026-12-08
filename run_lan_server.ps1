@@ -31,7 +31,7 @@ Write-Host ""
 Write-Host "     http://${ip}:8000" -ForegroundColor White -BackgroundColor DarkBlue
 Write-Host ""
 Write-Host " Admin Credentials:" -ForegroundColor Yellow
-Write-Host "     Username: spiderman | Password: pg123" -ForegroundColor White
+Write-Host "     Username: admin | Password: pg123" -ForegroundColor White
 Write-Host "========================================================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "[2/2] Starting High-Concurrency Server on 0.0.0.0:8000..." -ForegroundColor Green

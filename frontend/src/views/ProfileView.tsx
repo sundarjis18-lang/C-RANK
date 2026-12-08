@@ -84,7 +84,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ user }) => {
           <div className="text-center md:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1.5">
               <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-[#F52245]/20 text-[#F52245] border border-[#F52245]/40 uppercase tracking-wider">
-                PyRank Cadet
+                C-Rank Cadet
               </span>
               <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
                 {avatarInfo.label}
@@ -113,7 +113,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ user }) => {
             <p className="font-heading font-black text-3xl text-amber-400 mt-0.5">
               {user.points}
             </p>
-            <p className="text-[10px] font-mono text-slate-500">out of 1800 pts</p>
+            <p className="text-[10px] font-mono text-slate-500">out of 1000 pts</p>
           </div>
 
         </div>

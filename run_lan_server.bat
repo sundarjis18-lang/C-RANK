@@ -30,7 +30,7 @@ echo.
 echo      http://%LAN_IP%:8000
 echo.
 echo  Admin Credentials:
-echo      Username: spiderman  ^|  Password: pg123
+echo      Username: admin  ^|  Password: pg123
 echo ========================================================================
 echo.
 echo [2/2] Starting High-Concurrency Server on 0.0.0.0:8000...

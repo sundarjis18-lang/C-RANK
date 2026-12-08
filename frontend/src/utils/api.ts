@@ -148,7 +148,7 @@ export const api = {
           email: 'admin@pyrank.edu',
           reg_number: 'admin',
           avatar: 'admin',
-          points: 1800,
+          points: 1000,
           completed_challenges: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
           time_spent_seconds: 1200,
           role: 'admin'
@@ -246,31 +246,35 @@ export const api = {
     return updated;
   },
 
-  // Run code standalone
-  async executeCode(code: string): Promise<{ status: string; output: string; error?: string; runtime_ms: number }> {
+  // Run code standalone via GCC C compiler on backend
+  async executeCode(code: string, stdin: string = ''): Promise<{ status: string; output: string; error?: string; runtime_ms: number }> {
     try {
       const res = await fetch(`${BASE_URL}/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code })
+        body: JSON.stringify({ code, stdin })
       });
       if (res.ok) {
         return await res.json();
       }
+      const errData = await res.json().catch(() => ({}));
+      return {
+        status: 'error',
+        output: '',
+        error: errData.detail || `Server rejected execution (HTTP ${res.status}).`,
+        runtime_ms: 0
+      };
     } catch (err) {
-      console.warn('Backend unavailable, simulating Python execution');
+      return {
+        status: 'error',
+        output: '',
+        error: 'C Compiler backend unreachable. Please ensure the C-Rank server is running.',
+        runtime_ms: 0
+      };
     }
-
-    // Simulated execution fallback
-    await new Promise(r => setTimeout(r, 650));
-    return {
-      status: 'success',
-      output: '[LOCAL PYTHON REPL SIMULATION]\nProgram executed successfully with exit code 0.',
-      runtime_ms: 45.2
-    };
   },
 
-  // Submit challenge solution
+  // Submit challenge solution to GCC C evaluation engine
   async submitSolution(userId: number, challengeId: number, code: string, hintsUsed: number = 0): Promise<SubmissionResponse> {
     try {
       const res = await fetch(`${BASE_URL}/submit`, {
@@ -280,67 +284,28 @@ export const api = {
       });
       if (res.ok) {
         const data = await res.json();
-        // Update local user state
         if (data.all_passed) {
           const user = getStoredUser();
           if (!user.completed_challenges.includes(challengeId)) {
             user.completed_challenges.push(challengeId);
-            user.points += data.points_awarded;
-            setStoredUser(user);
           }
+          if (typeof data.total_points === 'number') {
+            user.points = data.total_points;
+          } else {
+            user.points = Math.max(0, (user.points || 0) + (data.points_awarded || 0) - (data.hint_penalty || 0));
+          }
+          setStoredUser(user);
         }
         return data;
       }
-    } catch (err) {
-      console.warn('Backend unavailable, evaluating solution against mock test cases');
-    }
-
-    // Fallback submission evaluation
-    const challenges = getStoredChallenges();
-    const ch = challenges.find(c => c.id === challengeId);
-    await new Promise(r => setTimeout(r, 800));
-
-    // Basic heuristic: check if starter code was changed and does not contain obvious starter bugs
-    const isStarter = code.trim() === ch?.starter_code.trim();
-    const hasFix = !isStarter && code.length > (ch?.starter_code.length || 0) * 0.7;
-
-    const results = (ch?.test_cases || []).map((tc, idx) => ({
-      passed: hasFix,
-      input: tc.hidden && !hasFix ? 'CONFIDENTIAL' : tc.input,
-      expected: tc.hidden && !hasFix ? 'CONFIDENTIAL' : tc.expected,
-      actual: hasFix ? tc.expected : 'Execution failed or incorrect return',
-      stdout: hasFix ? `Telemetry diagnostic pass #${idx + 1}` : 'AssertionError: Output mismatch',
-      error: hasFix ? null : 'Failed test verification',
-      runtime_ms: Math.round(Math.random() * 20 + 10)
-    }));
-
-    const all_passed = hasFix;
-    const basePoints = ch?.points || 100;
-    const hintPenalty = Math.max(10, Math.round(basePoints * 0.10));
-    const totalReduction = hintsUsed * hintPenalty;
-    const points_awarded = all_passed ? Math.max(Math.round(basePoints * 0.5), basePoints - totalReduction) : 0;
-
-    if (all_passed) {
-      const user = getStoredUser();
-      if (!user.completed_challenges.includes(challengeId)) {
-        user.completed_challenges.push(challengeId);
-        user.points += points_awarded;
-        setStoredUser(user);
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || `Submission rejected (HTTP ${res.status}).`);
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        throw err;
       }
+      throw new Error('C Compiler backend unreachable. Unable to evaluate solution.');
     }
-
-    return {
-      all_passed,
-      passed_count: all_passed ? results.length : 0,
-      total_count: results.length,
-      results,
-      points_awarded,
-      base_points: basePoints,
-      hints_used: hintsUsed,
-      hint_penalty: totalReduction,
-      next_unlocked_challenge: all_passed && challengeId < 10 ? challengeId + 1 : null,
-      is_all_cleared: all_passed && challengeId === 10
-    };
   },
 
   // Leaderboard
@@ -409,12 +374,12 @@ export const api = {
         time_spent_seconds: user.time_spent_seconds
       },
       achievements: [
-        { id: 'first_debugger', name: 'First Debugger', desc: 'Fixed Challenge 01 (Network Sensors)', unlocked: completed.includes(1), icon: 'zap' },
-        { id: 'bug_hunter', name: 'Bug Hunter', desc: 'Conquered at least 3 debugging missions', unlocked: completed.length >= 3, icon: 'shield' },
-        { id: 'syntax_smasher', name: 'Syntax Smasher', desc: 'Cleared all 4 Beginner sector systems', unlocked: [1, 2, 3, 4].every(i => completed.includes(i)), icon: 'code' },
-        { id: 'code_defender', name: 'Code Defender', desc: 'Completed all 4 Intermediate sector systems', unlocked: [5, 6, 7, 8].every(i => completed.includes(i)), icon: 'award' },
-        { id: 'master_debugger', name: 'Master Debugger', desc: 'Conquered Hard Challenge 09 Nanite Queue', unlocked: completed.includes(9), icon: 'cpu' },
-        { id: 'pyrank_champion', name: 'PyRank Champion', desc: 'Completed all 10 challenges in the PyRank Arena', unlocked: completed.length >= 10, icon: 'crown' }
+        { id: 'first_debugger', name: 'First C Patch', desc: 'Repaired Challenge 01 (Number Detective)', unlocked: completed.includes(1), icon: 'zap' },
+        { id: 'bug_hunter', name: 'Bug Hunter', desc: 'Conquered at least 3 C debugging missions', unlocked: completed.length >= 3, icon: 'shield' },
+        { id: 'syntax_smasher', name: 'Control Flow Master', desc: 'Cleared Beginner Challenges 01 through 04', unlocked: [1, 2, 3, 4].every(i => completed.includes(i)), icon: 'code' },
+        { id: 'code_defender', name: 'Loop & Logic Defender', desc: 'Completed Beginner Challenges 05 through 08', unlocked: [5, 6, 7, 8].every(i => completed.includes(i)), icon: 'award' },
+        { id: 'master_debugger', name: 'Array Specialist', desc: 'Conquered Challenge 09 (Array Minimum Hunt)', unlocked: completed.includes(9), icon: 'cpu' },
+        { id: 'pyrank_champion', name: 'C Arena Champion', desc: 'Completed all 10 Beginner C debugging challenges', unlocked: completed.length >= 10, icon: 'crown' }
       ],
       history: [
         { challenge_id: 1, title: 'Syntax Error Challenge', difficulty: 'Beginner', passed: true, score: '4/4', runtime_ms: 22.4, timestamp: 'Today, 14:30' }
@@ -644,9 +609,9 @@ export const api = {
       total_submissions: 42,
       pass_rate: 76.5,
       students: [
-        { id: 1, name: 'Miles Morales', email: 'miles.morales@pyrank.edu', reg_number: 'RA2111003010255', registration_date: 'Nov 20, 2026 • 02:40 PM', account_status: 'Completed (10/10)', points: 1800, completed_count: 10, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], time_spent: '39m 00s' },
-        { id: 2, name: 'Gwen Stacy', email: 'gwen.stacy@pyrank.edu', reg_number: 'RA2111003010389', registration_date: 'Nov 20, 2026 • 03:15 PM', account_status: 'In Arena (9/10)', points: 1500, completed_count: 9, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], time_spent: '52m 00s' },
-        { id: 3, name: 'Miguel O\'Hara', email: 'miguel.ohara@pyrank.edu', reg_number: 'RA2111003010411', registration_date: 'Nov 21, 2026 • 11:20 AM', account_status: 'In Arena (8/10)', points: 1200, completed_count: 8, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8], time_spent: '64m 50s' },
+        { id: 1, name: 'Miles Morales', email: 'miles.morales@pyrank.edu', reg_number: 'RA2111003010255', registration_date: 'Nov 20, 2026 • 02:40 PM', account_status: 'Completed (10/10)', points: 1000, completed_count: 10, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], time_spent: '39m 00s' },
+        { id: 2, name: 'Gwen Stacy', email: 'gwen.stacy@pyrank.edu', reg_number: 'RA2111003010389', registration_date: 'Nov 20, 2026 • 03:15 PM', account_status: 'In Arena (9/10)', points: 900, completed_count: 9, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], time_spent: '52m 00s' },
+        { id: 3, name: 'Miguel O\'Hara', email: 'miguel.ohara@pyrank.edu', reg_number: 'RA2111003010411', registration_date: 'Nov 21, 2026 • 11:20 AM', account_status: 'In Arena (8/10)', points: 800, completed_count: 8, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8], time_spent: '64m 50s' },
         { id: 7, name: 'Demo Student', email: 'demo@pyrank.edu', reg_number: 'RA2111003010142', registration_date: 'Nov 22, 2026 • 09:10 AM', account_status: 'In Arena (1/10)', points: 100, completed_count: 1, completed_ids: [1], time_spent: '08m 00s' },
         { id: 8, name: 'Ned Leeds', email: 'ned.leeds@pyrank.edu', reg_number: 'RA2111003010999', registration_date: 'Nov 23, 2026 • 04:30 PM', account_status: 'Standby (Registered)', points: 0, completed_count: 0, completed_ids: [], time_spent: '00m 00s' }
       ]

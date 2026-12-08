@@ -170,7 +170,7 @@ export function App() {
     setActiveTab('arena');
   };
 
-  const handleChallengeCompleted = (challengeId: number, points: number) => {
+  const handleChallengeCompleted = (challengeId: number, points: number, overallPenalty?: number, newTotalPoints?: number) => {
     if (!user) return;
 
     const currentCompleted = user.completed_challenges || [];
@@ -178,9 +178,13 @@ export function App() {
       ? currentCompleted
       : [...currentCompleted, challengeId];
 
+    const updatedPoints = typeof newTotalPoints === 'number'
+      ? newTotalPoints
+      : Math.max(0, (user.points || 0) + points - (overallPenalty || 0));
+
     const updatedUser: User = {
       ...user,
-      points: (user.points || 0) + points,
+      points: updatedPoints,
       completed_challenges: newCompleted
     };
     setUser(updatedUser);

@@ -202,9 +202,9 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
           <div className="relative w-full rounded-3xl overflow-hidden glass-panel border border-[#087CFF]/50 shadow-[0_0_40px_rgba(8,124,255,0.25)] p-2.5 group hover:border-[#00F0FF] transition-all">
             <div className="relative w-full aspect-[2.4/1] rounded-2xl overflow-hidden bg-black flex items-center justify-center">
               <img
-                src="/pyrank_banner.jpg"
-                alt="PyRank - Code Debug Compete"
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                src="/crank_banner.png"
+                alt="C-Rank - Code Debug Compete"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
             {/* Holographic Badge */}
@@ -234,7 +234,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 PROGRAMMING CLUB
               </h3>
               <p className="text-[11px] font-mono text-slate-300 mt-1 leading-relaxed">
-                Code to Innovate • 10 corrupted quantum neural subroutines threaten total dimensional collapse. Deploy your Python debugging capabilities.
+                Code to Innovate • 10 corrupted quantum neural subroutines threaten total dimensional collapse. Deploy your C programming debugging capabilities.
               </p>
             </div>
           </div>
@@ -258,11 +258,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                   }}
                   className="w-12 h-12 rounded-2xl p-2 bg-[#080B18] border border-[#00F0FF]/50 shadow-[0_0_20px_rgba(0,240,255,0.35)] cursor-pointer select-none active:scale-95 transition-transform flex items-center justify-center hover:border-[#00F0FF] hover:shadow-[0_0_25px_rgba(0,240,255,0.6)]"
                 >
-                  <img src="/pyrank_icon.png" alt="PyRank" className="w-full h-full object-contain pointer-events-none" />
+                  <img src="/crank_icon.png" alt="C-Rank" className="w-full h-full object-contain pointer-events-none" />
                 </div>
                 <div>
                   <h3 className="font-heading text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-[#00F0FF] tracking-wider">
-                    PYRANK
+                    C-RANK
                   </h3>
                   <p className="text-[11px] font-mono text-slate-400">
                     Enter security clearance token
